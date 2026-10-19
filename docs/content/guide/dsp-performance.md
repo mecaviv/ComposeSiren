@@ -1,4 +1,7 @@
-# DSP performance: the Rust voices against the C++ voice
+---
+title: "DSP performance: the Rust voices against the C++ voice"
+order: 3
+---
 
 Measured 2026-10-12 on one machine (the fast trio the same evening): Mac mini 2018, Intel Core i5-8500B 3.0 GHz, macOS 15.7.9,
 rustc 1.98.1, Release builds. The C++ is the plugin's own voice sources, built by

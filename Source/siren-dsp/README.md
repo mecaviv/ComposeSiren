@@ -153,4 +153,4 @@ case writes them with the F# packer, so it needs the .NET SDK.
 
 ## Performance
 
-The Rust voices against the C++ voice (time per sample, load time, memory): [docs/dsp-performance.md](../../docs/dsp-performance.md), measured with `examples/perf.rs`.
+The Rust voices against the C++ voice (time per sample, load time, memory): [docs/content/guide/dsp-performance.md](../../docs/content/guide/dsp-performance.md), measured with `examples/perf.rs`.

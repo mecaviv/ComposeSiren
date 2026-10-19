@@ -62,7 +62,7 @@ fn fast_variants_sound_as_the_trio() {
 
 /// The f32 phasor variants against the trio: the worst peak-relative difference and the SNR
 /// (trio power over difference power) over 7 sirens at 44.1 and 48 kHz, printed; the bounds
-/// are the measured worst with margin (see docs/dsp-performance.md).
+/// are the measured worst with margin (see docs/content/guide/dsp-performance.md).
 #[test]
 fn f32_variants_sound_close_to_the_trio() {
     let lib = Library::new(siren_dsp::default_resources());
