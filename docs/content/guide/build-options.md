@@ -5,7 +5,7 @@ order: 2
 
 Every option is a CMake cache variable, set at configure time with `-D<OPTION>=ON|OFF`. The [README](https://github.com/mecaviv/ComposeSiren#build-instructions) has the details of each feature.
 
-<p class="sd-staff-note"><span class="sd-staff" title="Needs access to private mecaviv repositories; intended for mecaviv staff only.">mecaviv staff only</span> Needs access to private mecaviv repositories; intended for mecaviv staff only. The default build needs none of them.</p>
+<p class="sd-staff-note"><span class="sd-staff" title="Depends on separately supplied private components; intended for mecaviv staff only.">mecaviv staff only</span> Depends on separately supplied private components; intended for mecaviv staff only. The default build does not require them.</p>
 
 | Option | Default | What it does |
 |---|---|---|
@@ -15,8 +15,8 @@ Every option is a CMake cache variable, set at configure time with `-D<OPTION>=O
 | `COMPOSESIREN_RUST_DSP` | OFF | The Rust synthesis and its variants, chosen in the settings (see [DSP performance](dsp-performance.md)) |
 | `COMPOSESIREN_RECORD` | OFF | Record the audio output to FLAC or WAV (dialog, and MCP tools with `COMPOSESIREN_MCP`) |
 | `COMPOSESIREN_PARK_BRIDGE` | OFF | Compile the park UDP bridge and show the "Sirenes physiques" and "ST" controls on SirenOrchestra |
-| `COMPOSESIREN_MECAVIV_BRIDGE` <span class="sd-staff" title="Needs access to private mecaviv repositories; intended for mecaviv staff only.">mecaviv staff only</span> | OFF | An optional Rust backend for the park bridge, with separately supplied dependencies (needs `COMPOSESIREN_PARK_BRIDGE`) |
-| `COMPOSESIREN_CLIC` <span class="sd-staff" title="Needs access to private mecaviv repositories; intended for mecaviv staff only.">mecaviv staff only</span> | OFF | Click output: a Clic stereo bus on SirenOrchestra, MIDI channel 10, with separately supplied dependencies |
+| `COMPOSESIREN_MECAVIV_BRIDGE` <span class="sd-staff" title="Depends on separately supplied private components; intended for mecaviv staff only.">mecaviv staff only</span> | OFF | An optional Rust backend for the park bridge, with separately supplied dependencies (needs `COMPOSESIREN_PARK_BRIDGE`) |
+| `COMPOSESIREN_CLIC` <span class="sd-staff" title="Depends on separately supplied private components; intended for mecaviv staff only.">mecaviv staff only</span> | OFF | Click output: a Clic stereo bus on SirenOrchestra, MIDI channel 10, with separately supplied dependencies |
 | `COMPOSESIREN_DSP_CONTROL_MIDI_IN` | OFF | Extra MIDI-in port on SirenOrchestra for DSP Control (reverb, pan, gain, master) |
 | `COMPOSESIREN_SIREN_CONTROL_MIDI_IN` | OFF | Extra MIDI-in port on SirenOrchestra for Siren Control (notes, volume, vibrato) |
 | `COMPOSESIREN_RESETALLCONTROLLERS` | OFF | Thread-safe controller reset, MIDI CC 120/123, and the MCP `reset_controllers` tool (experimental) |
