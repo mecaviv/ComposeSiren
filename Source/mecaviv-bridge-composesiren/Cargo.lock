@@ -122,10 +122,29 @@ dependencies = [
 
 [[package]]
 name = "mecaviv-bridge-daemon"
+version = "0.2.4"
+dependencies = [
+ "mecaviv-gyrophone",
+ "mecaviv-instrument",
+ "mecaviv-radio-v2",
+ "mecaviv-v1",
+ "siren-harmony",
+]
+
+[[package]]
+name = "mecaviv-gyrophone"
 version = "0.1.0"
 dependencies = [
- "mecaviv-v1",
+ "mecaviv-instrument",
 ]
+
+[[package]]
+name = "mecaviv-instrument"
+version = "0.1.0"
+
+[[package]]
+name = "mecaviv-radio-v2"
+version = "0.1.0"
 
 [[package]]
 name = "mecaviv-v1"
@@ -231,6 +250,10 @@ checksum = "6662b5879511e06e8999a8a235d848113e942c9124f211511b16466ee2995f26"
 dependencies = [
  "serde_core",
 ]
+
+[[package]]
+name = "siren-harmony"
+version = "0.1.0"
 
 [[package]]
 name = "syn"

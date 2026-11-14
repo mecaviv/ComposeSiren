@@ -295,6 +295,7 @@ mod daemon {
                                 return;
                             }
                         }
+                        _ => {}
                     }
                 }
             }
