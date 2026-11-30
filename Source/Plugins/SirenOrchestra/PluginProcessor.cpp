@@ -142,6 +142,7 @@ void SirenOrchestraPluginProcessor::prepareToPlay(double sampleRate, int samples
 #if COMPOSESIREN_SIREN_CONTROL_MIDI_IN
     sirenControlMidiInput.setSampleRate(sampleRate);
 #endif
+    sireniumScratch.ensureSize(4096);
 #if COMPOSESIREN_CLIC
     clicEngine.setSampleRate(sampleRate);
     clicEvents.reserve(512);
@@ -337,6 +338,12 @@ void SirenOrchestraPluginProcessor::processBlock(juce::AudioBuffer<float>& audio
             if (mask & (1u << static_cast<int>(id)))
                 router.resetSirens(scheduler, props->oneBasedMidiChannel, 127, 0);
         }
+    }
+
+    // the Sirenium (channel 11) on the siren selected in the UI ("Any": siren 1)
+    {
+        const auto inch = vms.getMidiInput();
+        sirenium.process(midiIn, sireniumScratch, inch.isAny ? 1 : inch.channel.oneBased);
     }
 
     for (const auto metadata : midiIn) {
