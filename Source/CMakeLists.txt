@@ -192,6 +192,13 @@ if(BUILD_TESTING AND TARGET SirenOrchestra)
   add_test(NAME processor-reload COMMAND SirenOrchestraProcessorTests)
 endif()
 
+# The Sirenium (channel 11) on the selected siren, read like the pedalier.
+if(BUILD_TESTING AND TARGET SirenOrchestra)
+  add_executable(SirenOrchestraSireniumTranslatorTests Plugins/SirenOrchestra/tests/SireniumTranslatorTests.cpp)
+  target_link_libraries(SirenOrchestraSireniumTranslatorTests PRIVATE ComposeSirenCore juce::juce_audio_basics)
+  add_test(NAME sirenium-translator COMMAND SirenOrchestraSireniumTranslatorTests)
+endif()
+
 # Extra MIDI-in for DSP Control (reverb, pan, gain), kept out of MidiIn.
 if(BUILD_TESTING AND COMPOSESIREN_DSP_CONTROL_MIDI_IN)
   add_executable(SirenOrchestraDspControlMidiInTests Plugins/SirenOrchestra/tests/DspControlMidiInTests.cpp)

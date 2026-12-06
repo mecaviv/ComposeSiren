@@ -28,6 +28,7 @@
 #if COMPOSESIREN_SIREN_CONTROL_MIDI_IN
 #include "SirenControlMidiInput.h"
 #endif
+#include "SireniumTranslator.h"
 #ifndef COMPOSESIREN_PARK_BRIDGE
 #define COMPOSESIREN_PARK_BRIDGE 0
 #endif
@@ -158,6 +159,9 @@ private:
     // extra MIDI-in: Siren Control (notes, volume, vibrato). Joins MidiIn.
     SirenControlMidiInput sirenControlMidiInput;
 #endif
+    // the Sirenium (channel 11, whatever the input path) on the selected siren
+    SireniumTranslator sirenium;
+    juce::MidiBuffer sireniumScratch;
 
     std::function<std::string(void)> getResourcesPathFunction;
 
