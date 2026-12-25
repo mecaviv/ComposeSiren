@@ -27,6 +27,11 @@ ComposeSiren's synthesis in Rust:
 
   DSP variant and data set are app settings (global), not host-automatable parameters.
 
+  Every Rust variant except `rust-exact` plays the tessiture réelle: a note the data
+  files do not hold sounds the closest note that does, pitch-shifted to the target.
+  That held edge note skips silent frames, so the loop stays on frames that have
+  contents. `cpp` and `rust-exact` stay on the software tessiture.
+
 The time-scaled Rust variants keep vibrato separate from the rotor's integer-cent pitch
 and frame selection. They ramp the oscillator frequency ratio between control updates
 and keep the legacy vibrato cycle length for the same speed setting.
