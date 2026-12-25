@@ -17,7 +17,7 @@ let theme =
   Theme.defaults
   |> Theme.navbar
     [
-      NavbarSection("Guide", "guide", "/guide/getting-started/")
+      NavbarSection("Developer Guide", "guide", "/guide/getting-started/")
       NavbarLink("Releases", "https://github.com/mecaviv/ComposeSiren/releases")
     ]
   |> Theme.navbarEnd
@@ -27,7 +27,7 @@ let theme =
     ]
   |> Theme.css (File.ReadAllText(Path.Combine(__SOURCE_DIRECTORY__, "landing.css")))
   |> Theme.editUrl "https://github.com/mecaviv/ComposeSiren/edit/master/docs"
-  |> Theme.footer (Html.p [ Html.text "ComposeSiren · GPL-3.0 · Built with Nacara" ])
+  |> Theme.footer (Html.p [ Html.text "ComposeSiren · GPL-3.0" ])
 
 let site =
   Site.create "ComposeSiren"

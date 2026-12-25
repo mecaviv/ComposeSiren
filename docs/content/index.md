@@ -53,12 +53,4 @@ The CC and Pitchwheel messages mirror the MIDI control parameters of the real si
 <div class="sd-feature__title">MCP server</div>
 <div class="sd-feature__text">Each plugin instance can run an in-process MCP server, so an assistant can set parameters, send MIDI and choose devices.</div>
 </a>
-<a class="sd-feature" href="/ComposeSiren/guide/dsp-performance/">
-<div class="sd-feature__title">Rust DSP</div>
-<div class="sd-feature__text">Optional Rust voices, one of them bit for bit the same as the C++ voice at about 0.9× its cost.</div>
-</a>
-<a class="sd-feature" href="/ComposeSiren/guide/build-options/">
-<div class="sd-feature__title">Recorder</div>
-<div class="sd-feature__text">SirenOrchestra can record its output, after the reverb, to FLAC or WAV.</div>
-</a>
 </div>
