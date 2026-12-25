@@ -363,6 +363,12 @@ pub struct Sirene {
     vector_interval: [f32; 392],
     note_midi_cent_max: i32,
     note_min: i32,
+    real_note_min: i32,
+    real_note_max: i32,
+    /// When set (every Rust variant except the bit-exact port), notes of the
+    /// tessiture réelle that have no frames play the closest note that does,
+    /// pitch-shifted to the target.
+    pub extend_tessiture: bool,
     pourcent_clapet_off: i32,
     coeff_picolo: i32,
 
@@ -456,6 +462,9 @@ impl Sirene {
             vector_interval: vi.0,
             note_midi_cent_max: c.note_midi_cent_max,
             note_min: c.note_min,
+            real_note_min: def.real_note_min,
+            real_note_max: def.real_note_max,
+            extend_tessiture: false,
             pourcent_clapet_off: c.pourcent_clapet_off,
             coeff_picolo: c.coeff_picolo,
             sample_rate: 0.0,
@@ -650,22 +659,75 @@ impl Sirene {
         self.count_p.get(note).map_or(0, |&p| p.max(0) as usize)
     }
 
+    fn pitch_cent_max(&self) -> i32 {
+        if self.extend_tessiture {
+            self.real_note_max * 100
+        } else {
+            self.note_midi_cent_max
+        }
+    }
+
+    fn silence_note_min(&self) -> i32 {
+        if self.extend_tessiture {
+            self.real_note_min
+        } else {
+            self.note_min
+        }
+    }
+
+    /// The plugin silences `noteEncour <= noteMin * 100`. With the tessiture
+    /// réelle the lowest real note itself must sound, so the floor is exclusive.
+    fn silenced(&self) -> bool {
+        let floor = (self.silence_note_min() * 100) as f32;
+        if self.extend_tessiture {
+            self.note_encour < floor
+        } else {
+            self.note_encour <= floor
+        }
+    }
+
+    /// The data note whose frames play for `note`: `note` itself when it has
+    /// frames, else the closest note that does (tessiture réelle).
+    fn spectrum_note(&self, note: i32) -> i32 {
+        if !self.extend_tessiture || self.has_data(note) {
+            return note;
+        }
+        self.closest_data_note(note)
+    }
+
+    fn closest_data_note(&self, note: i32) -> i32 {
+        let mut best = self.note_min;
+        let mut best_d = i32::MAX;
+        for n in 0..NOMBRE_DE_NOTE as i32 {
+            if self.has_data(n) {
+                let d = (n - note).abs();
+                if d < best_d {
+                    best_d = d;
+                    best = n;
+                }
+            }
+        }
+        best
+    }
+
     pub fn set_midicent(&mut self, note: i32) {
         self.midi_cent_voulue = note;
-        if self.midi_cent_voulue >= self.note_midi_cent_max {
-            self.midi_cent_voulue = self.note_midi_cent_max;
+        let cent_max = self.pitch_cent_max();
+        if self.midi_cent_voulue >= cent_max {
+            self.midi_cent_voulue = cent_max;
         } else if !self.position_spectrum && self.midi_cent_voulue % 100 == 99 {
             self.midi_cent_voulue += 1;
         }
 
-        let new_note_inf = self.midi_cent_voulue / 100;
+        let new_note_inf = self.spectrum_note(self.midi_cent_voulue / 100);
+        let new_note_sup = self.spectrum_note(self.midi_cent_voulue / 100 + 1);
         let reset = match &self.frames {
             FrameControl::Legacy => true,
-            FrameControl::Lab(_) => new_note_inf != self.note_inf,
+            FrameControl::Lab(_) => new_note_inf != self.note_inf || new_note_sup != self.note_sup,
         };
         if reset {
             self.note_inf = new_note_inf;
-            self.note_sup = self.note_inf + 1;
+            self.note_sup = new_note_sup;
             let (inf, sup) = (self.note_inf, self.note_sup);
             self.count_p[idx(inf)] = self.first_frame(inf);
             self.count_p[idx(sup)] = self.first_frame(sup);
@@ -701,8 +763,9 @@ impl Sirene {
 
     pub fn set_note_from_ext(&mut self, note: i32) {
         self.note_voulue_avant_slide = note;
-        if self.note_voulue_avant_slide > self.note_midi_cent_max {
-            self.note_voulue_avant_slide = self.note_midi_cent_max;
+        let cent_max = self.pitch_cent_max();
+        if self.note_voulue_avant_slide > cent_max {
+            self.note_voulue_avant_slide = cent_max;
         }
         self.inter_depart = (self.note_voulue_avant_slide as f32 - self.note_encour) as i32;
         if self.note_encour > self.note_voulue_avant_slide as f32 {
@@ -714,7 +777,7 @@ impl Sirene {
 
     /// Lab: go to a pitch at once, without the rotor's inertia.
     pub fn jump_to(&mut self, midicent: i32) {
-        self.note_voulue_avant_slide = midicent.min(self.note_midi_cent_max);
+        self.note_voulue_avant_slide = midicent.min(self.pitch_cent_max());
         self.note_encour = self.note_voulue_avant_slide as f32;
         self.inter_depart = 0;
         self.set_midicent(self.note_encour as i32);
@@ -874,7 +937,11 @@ impl Sirene {
         }
 
         let mut wave_inf = 0.0f32;
-        self.eloignementfreq = self.note_sup * 100 - self.midi_cent_voulue;
+        self.eloignementfreq = if self.note_inf == self.note_sup {
+            100
+        } else {
+            self.note_sup * 100 - self.midi_cent_voulue
+        };
         self.count8bit = !self.count8bit;
 
         let (inf, sup, ps_inf, ps_sup, el, el_sup) = if self.position_spectrum {
@@ -882,8 +949,12 @@ impl Sirene {
             // its first frame, so a held pitch does not advance a frame clock.
             let center = self.midi_cent_voulue as f64 / 100.0;
             let vibrato_semitones = if vibrato == 1.0 { 0.0 } else { 12.0 * vibrato.log2() };
-            let position = (center + vibrato_semitones).clamp(
-                self.note_min as f64, self.note_midi_cent_max as f64 / 100.0);
+            let (lo, hi) = if self.extend_tessiture {
+                (self.note_min as f64, self.data_note_max() as f64)
+            } else {
+                (self.note_min as f64, self.note_midi_cent_max as f64 / 100.0)
+            };
+            let position = (center + vibrato_semitones).clamp(lo, hi);
             let inf = position.floor() as i32;
             let sup = inf + 1;
             let upper = (position - inf as f64) as f32 * 100.0;
@@ -972,7 +1043,7 @@ impl Sirene {
         }
 
         let mut out = if self.is16bit { wave_inf * self.ampvouluz } else { self.ancienne_wave_inf * self.ampvouluz };
-        if self.note_encour <= (self.note_min * 100) as f32 {
+        if self.silenced() {
             out = 0.0;
         }
         out
@@ -980,6 +1051,14 @@ impl Sirene {
 }
 
 impl Sirene {
+    fn data_note_min(&self) -> i32 {
+        (0..NOMBRE_DE_NOTE as i32).find(|&n| self.has_data(n)).unwrap_or(self.note_min)
+    }
+
+    fn data_note_max(&self) -> i32 {
+        (0..NOMBRE_DE_NOTE as i32).rev().find(|&n| self.has_data(n)).unwrap_or(self.note_min)
+    }
+
     /// a data note with frames to play
     fn has_data(&self, note: i32) -> bool {
         note >= self.note_min
@@ -1014,6 +1093,10 @@ impl Sirene {
         };
         let notes = js.map(|j| t.origin + j * s);
         let has = notes.map(|n| self.has_data(n));
+        if self.extend_tessiture && !has.iter().any(|&h| h) {
+            let n = self.closest_data_note(mc / 100);
+            return [(n, 1.0), (-1, 0.0), (-1, 0.0)];
+        }
         edge_weights(t.edge, &mut w, has);
         let g = |x: f64| match t.gains {
             Gains::Linear => x,
@@ -1050,7 +1133,7 @@ impl Sirene {
                 _ => self.trio.as_ref().map_or(0.0, |t| note_hz(n, t)),
             };
             let hzs = gains.map(|(n, _)| hz(n));
-            let firsts = gains.map(|(n, _)| self.first_frame(n));
+            let firsts = gains.map(|(n, _)| if n >= 0 { self.first_frame(n) } else { 0 });
             self.trio_notes = gains;
             let (origin, spacing) = self.trio.as_ref().map_or((0, 1), |t| (t.origin, t.spacing.max(1)));
             for b in self.banks.iter_mut() {
@@ -1060,6 +1143,9 @@ impl Sirene {
                 b.corr_frame = i32::MIN;
             }
             for (k, &(n, g)) in gains.iter().enumerate() {
+                if n < 0 {
+                    continue;
+                }
                 // a slot per anchor index (per note when every note is one)
                 let b = &mut self.banks[(n - origin).div_euclid(spacing).rem_euclid(4) as usize];
                 if b.note != n {
@@ -1275,7 +1361,7 @@ impl Sirene {
             self.trio_wave = wave;
         }
         let mut out = (self.trio_wave * self.ampvouluz as f64) as f32;
-        if self.note_encour <= (self.note_min * 100) as f32 {
+        if self.silenced() {
             out = 0.0;
         }
         out
@@ -1593,6 +1679,8 @@ pub struct Voice {
     midi: MidiIn,
     last_note: Option<i32>,
     max_midi_note: i32,
+    software_max_midi_note: i32,
+    real_max_midi_note: i32,
     sample_rate: f64,
     timer_left: f64,
     timer_period: f64,
@@ -1610,6 +1698,8 @@ impl Voice {
             midi: MidiIn::new(def),
             last_note: None,
             max_midi_note: def.max_midi_note,
+            software_max_midi_note: def.max_midi_note,
+            real_max_midi_note: def.real_note_max + 12,
             sample_rate: DATA_RATE,
             timer_left: 0.0,
             timer_period: 512.0,
@@ -1642,6 +1732,17 @@ impl Voice {
                 self.midi.set_sample_rate(DATA_RATE);
             }
         }
+    }
+
+    /// Tessiture réelle: accept MIDI notes of the physical range and raise the
+    /// synthesis ceiling. Off restores the plugin's software tessiture.
+    pub fn set_extend_tessiture(&mut self, on: bool) {
+        self.siren.extend_tessiture = on;
+        self.max_midi_note = if on {
+            self.real_max_midi_note
+        } else {
+            self.software_max_midi_note
+        };
     }
 
     /// [`Timing`]: how the timers, frames and ramps count time at this rate
@@ -1743,9 +1844,24 @@ impl Sirene {
     /// `skip_silent` where it applies: the lab's frames. The plugin's frames (`Legacy`) stay the
     /// plugin's, bit for bit: their counters restart at every `setMidicent()` and seldom leave
     /// the first frames.
+    ///
+    /// Tessiture réelle holds an edge data note while a grayed pitch is played, long enough
+    /// for the loop to reach frames with no amplitude. Those frames keep leftover
+    /// frequencies, so they are skipped: the loop stays on frames that have contents.
+    /// Interior notes keep the caller's `skip_silent` setting.
     #[inline]
     pub fn skips(&self) -> bool {
-        self.skip_silent && matches!(self.frames, FrameControl::Lab(_))
+        if !matches!(self.frames, FrameControl::Lab(_)) {
+            return false;
+        }
+        if self.skip_silent {
+            return true;
+        }
+        if !self.extend_tessiture {
+            return false;
+        }
+        let n = self.midi_cent_voulue / 100;
+        !self.has_data(n) || n == self.data_note_min() || n == self.data_note_max()
     }
 }
 
@@ -1775,7 +1891,7 @@ impl Sirene {
     /// Takes over a held note: as if this voice had played it (`set_midicent` on the
     /// carried pitch, then the counters, levels and phases). Real-time: no allocation.
     pub fn set_handoff(&mut self, h: &Handoff) {
-        self.note_voulue_avant_slide = h.note_voulue_avant_slide.min(self.note_midi_cent_max);
+        self.note_voulue_avant_slide = h.note_voulue_avant_slide.min(self.pitch_cent_max());
         self.note_encour = h.note_encour;
         self.inter_depart = h.inter_depart;
         self.set_midicent(self.note_encour as i32);
