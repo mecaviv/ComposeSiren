@@ -1520,6 +1520,11 @@ fn advance_frame(data: &DataSet, frames: &FrameControl, n: usize, frame: &mut i3
     match frames {
         FrameControl::Legacy => {
             let len = Clock { rate: 1.0, ..clock }.len(dure[0], 1.0, *carry);
+            // A note with no frame duration has no clock. Counting samples anyway
+            // overflows `count_k` after a few hours and panics on the audio thread.
+            if len <= 0 {
+                return 0;
+            }
             if count_k == len {
                 *carry = Clock { rate: 1.0, ..clock }.carry(dure[0], 1.0, *carry, len);
                 *frame += 1;
@@ -1532,7 +1537,10 @@ fn advance_frame(data: &DataSet, frames: &FrameControl, n: usize, frame: &mut i3
         }
         FrameControl::Lab(l) => {
             let fdur = clock.len(dure[0], l.speed, *carry);
-            if fdur > 0 && count_k >= fdur {
+            if fdur <= 0 {
+                return 0;
+            }
+            if count_k >= fdur {
                 *carry = clock.carry(dure[0], l.speed, *carry, fdur);
                 let s = l.sel.get(n).copied().unwrap_or(FrameSel { start: 0, end: 0, freeze: None });
                 *frame = match s.freeze {
@@ -1913,6 +1921,43 @@ impl Sirene {
             self.trio_mc = i32::MIN;
             self.trio_prime = true;
             self.trio_phi = h.trio_phi.rem_euclid(std::f64::consts::TAU);
+        }
+    }
+}
+
+#[cfg(test)]
+mod frame_clock {
+    use super::*;
+    use crate::Library;
+    use crate::settings::variant;
+    use crate::siren::SirenId;
+
+    #[test]
+    fn trio_bank_on_a_note_without_frames_does_not_overflow_its_sample_counter() {
+        let lib = Library::new(crate::default_resources());
+        let def = SirenId::S3.def();
+        let mut s = Sirene::new(def, lib.data(def).unwrap(), &lib.vector_interval(def).unwrap());
+        let settings = variant("trio-linear-f32").unwrap().dsp_settings().unwrap();
+        s.set_timing(settings.timing);
+        settings.apply_synthesis(&mut s);
+        s.set_sample_rate(96000.0);
+        s.set_velocite(400);
+        // Bass software floor: the linear trio also asks for note 23, which has no frames.
+        s.jump_to(2400);
+        let _ = s.calculwave();
+        let mut parked = false;
+        for b in &mut s.banks {
+            if b.note >= 0 && s.data.dure[b.note as usize][0] <= 0.0 {
+                b.count_k = i32::MAX;
+                parked = true;
+            }
+        }
+        assert!(parked, "expected a trio bank on a note with no frame duration");
+        let _ = s.calculwave();
+        for b in &s.banks {
+            if b.note >= 0 && s.data.dure[b.note as usize][0] <= 0.0 {
+                assert_eq!(b.count_k, 0);
+            }
         }
     }
 }
