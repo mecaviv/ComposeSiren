@@ -47,4 +47,4 @@ Le compositeur et développeur Benoit Louette a travaillé avec Mécanique Vivan
 <li><a href="https://soundcloud.com/mecanique-vivante/05-russonade?in=mecanique-vivante/sets/le-chant-des-sirenes">Russonade · 4'23</a></li>
 </ul>
 
-Le compositeur et développeur Patrice Colet travaille avec Mécanique Vivante sur le projet des sirènes depuis 2021.
+Le compositeur et développeur Patrice Colet travaille avec Mécanique Vivante sur le projet des sirènes depuis 2022.
