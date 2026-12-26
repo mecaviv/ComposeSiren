@@ -2,14 +2,142 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mecaviv.github.io/ComposeSiren/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/fr/guide/build-options/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/guide/build-options/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/guide/build-options/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/fr/guide/dsp-performance/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/guide/dsp-performance/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/guide/dsp-performance/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/fr/guide/getting-started/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/guide/getting-started/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/guide/getting-started/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/fr/methode/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/fr/methode/compagnie/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/compagnie/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/compagnie/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/fr/methode/controleurs/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/controleurs/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/controleurs/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/fr/methode/fonctionnement/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/fonctionnement/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/fonctionnement/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/fr/methode/ghostnotes/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/ghostnotes/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/ghostnotes/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/fr/methode/live/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/live/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/live/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/fr/methode/musescore/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/musescore/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/musescore/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/fr/methode/orchestre/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/orchestre/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/orchestre/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/fr/methode/siren-orchestra/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/siren-orchestra/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/siren-orchestra/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/fr/methode/tessiture/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/tessiture/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/tessiture/" />
   </url>
   <url>
     <loc>https://mecaviv.github.io/ComposeSiren/guide/build-options/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/guide/build-options/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/guide/build-options/" />
   </url>
   <url>
     <loc>https://mecaviv.github.io/ComposeSiren/guide/dsp-performance/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/guide/dsp-performance/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/guide/dsp-performance/" />
   </url>
   <url>
     <loc>https://mecaviv.github.io/ComposeSiren/guide/getting-started/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/guide/getting-started/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/guide/getting-started/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/methode/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/methode/compagnie/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/compagnie/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/compagnie/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/methode/controleurs/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/controleurs/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/controleurs/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/methode/fonctionnement/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/fonctionnement/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/fonctionnement/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/methode/ghostnotes/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/ghostnotes/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/ghostnotes/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/methode/live/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/live/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/live/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/methode/musescore/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/musescore/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/musescore/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/methode/orchestre/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/orchestre/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/orchestre/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/methode/siren-orchestra/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/siren-orchestra/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/siren-orchestra/" />
+  </url>
+  <url>
+    <loc>https://mecaviv.github.io/ComposeSiren/methode/tessiture/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mecaviv.github.io/ComposeSiren/fr/methode/tessiture/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mecaviv.github.io/ComposeSiren/methode/tessiture/" />
   </url>
 </urlset>

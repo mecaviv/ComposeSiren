@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" role="img" aria-label="Temps de réponse mécanique">
+  <rect width="100%" height="100%" fill="#f4efe4"/>
+  <text x="490" y="32" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#e36a12">Temps de réponse mécanique</text>
+  <rect x="16" y="48" width="468" height="452" rx="10" fill="#f7f3ea" stroke="#cfc6b6"/>
+  <text x="28" y="68" font-family="ui-sans-serif, sans-serif" font-size="12" font-weight="700" fill="#333">Temps en ms</text>
+  <rect x="28" y="76" width="352" height="22" fill="#e7e0d2"/>
+  <text x="119" y="91" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#333">C0/C1</text>
+  <text x="177" y="91" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#333">C0/C2</text>
+  <text x="235" y="91" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#333">C0/C3</text>
+  <text x="293" y="91" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#333">C0/C4</text>
+  <text x="351" y="91" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#333">C0/C5</text>
+  <rect x="28" y="98" width="352" height="22" fill="#fffdf8"/>
+  <circle cx="40" cy="109" r="6" fill="#fbeb4f" stroke="#222" stroke-width="0.8"/>
+  <text x="52" y="113" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">S1</text>
+  <text x="119" y="113" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222"></text>
+  <text x="177" y="113" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">450</text>
+  <text x="235" y="113" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">450</text>
+  <text x="293" y="113" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">700</text>
+  <text x="351" y="113" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">1200</text>
+  <rect x="28" y="120" width="352" height="22" fill="#f3eee4"/>
+  <circle cx="40" cy="131" r="6" fill="#64d940" stroke="#222" stroke-width="0.8"/>
+  <text x="52" y="135" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">S2</text>
+  <text x="119" y="135" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222"></text>
+  <text x="177" y="135" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">450</text>
+  <text x="235" y="135" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">450</text>
+  <text x="293" y="135" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">700</text>
+  <text x="351" y="135" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">1200</text>
+  <rect x="28" y="142" width="352" height="22" fill="#fffdf8"/>
+  <circle cx="40" cy="153" r="6" fill="#eb4125" stroke="#222" stroke-width="0.8"/>
+  <text x="52" y="157" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">S3</text>
+  <text x="119" y="157" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">200</text>
+  <text x="177" y="157" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">300</text>
+  <text x="235" y="157" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">450</text>
+  <text x="293" y="157" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">600</text>
+  <text x="351" y="157" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">1000</text>
+  <rect x="28" y="164" width="352" height="22" fill="#f3eee4"/>
+  <circle cx="40" cy="175" r="6" fill="#f4b83f" stroke="#222" stroke-width="0.8"/>
+  <text x="52" y="179" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">S4</text>
+  <text x="119" y="179" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">200</text>
+  <text x="177" y="179" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">400</text>
+  <text x="235" y="179" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">600</text>
+  <text x="293" y="179" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">1000</text>
+  <text x="351" y="179" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222"></text>
+  <rect x="52" y="214" width="410" height="250" fill="#6f6f6f"/>
+  <line x1="52" y1="464" x2="462" y2="464" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="46" y="468" text-anchor="end" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">0</text>
+  <line x1="52" y1="380.67" x2="462" y2="380.67" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="46" y="384.67" text-anchor="end" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">400</text>
+  <line x1="52" y1="297.33" x2="462" y2="297.33" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="46" y="301.33" text-anchor="end" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">800</text>
+  <line x1="52" y1="214" x2="462" y2="214" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="46" y="218" text-anchor="end" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">1200</text>
+  <line x1="93" y1="214" x2="93" y2="464" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="93" y="480" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">C0/C1</text>
+  <line x1="175" y1="214" x2="175" y2="464" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="175" y="480" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">C0/C2</text>
+  <line x1="257" y1="214" x2="257" y2="464" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="257" y="480" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">C0/C3</text>
+  <line x1="339" y1="214" x2="339" y2="464" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="339" y="480" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">C0/C4</text>
+  <line x1="421" y1="214" x2="421" y2="464" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="421" y="480" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">C0/C5</text>
+  <polyline fill="none" stroke="#fbeb4f" stroke-width="2.4" points="175,370.25 257,370.25 339,318.17 421,214"/>
+  <circle cx="175" cy="370.25" r="3.2" fill="#fbeb4f" stroke="#222" stroke-width="0.6"/>
+  <circle cx="257" cy="370.25" r="3.2" fill="#fbeb4f" stroke="#222" stroke-width="0.6"/>
+  <circle cx="339" cy="318.17" r="3.2" fill="#fbeb4f" stroke="#222" stroke-width="0.6"/>
+  <circle cx="421" cy="214" r="3.2" fill="#fbeb4f" stroke="#222" stroke-width="0.6"/>
+  <polyline fill="none" stroke="#64d940" stroke-width="2.4" stroke-dasharray="6 4" points="175,370.25 257,370.25 339,318.17 421,214"/>
+  <circle cx="175" cy="370.25" r="3.2" fill="#64d940" stroke="#222" stroke-width="0.6"/>
+  <circle cx="257" cy="370.25" r="3.2" fill="#64d940" stroke="#222" stroke-width="0.6"/>
+  <circle cx="339" cy="318.17" r="3.2" fill="#64d940" stroke="#222" stroke-width="0.6"/>
+  <circle cx="421" cy="214" r="3.2" fill="#64d940" stroke="#222" stroke-width="0.6"/>
+  <polyline fill="none" stroke="#eb4125" stroke-width="2.4" points="93,422.33 175,401.5 257,370.25 339,339 421,255.67"/>
+  <circle cx="93" cy="422.33" r="3.2" fill="#eb4125" stroke="#222" stroke-width="0.6"/>
+  <circle cx="175" cy="401.5" r="3.2" fill="#eb4125" stroke="#222" stroke-width="0.6"/>
+  <circle cx="257" cy="370.25" r="3.2" fill="#eb4125" stroke="#222" stroke-width="0.6"/>
+  <circle cx="339" cy="339" r="3.2" fill="#eb4125" stroke="#222" stroke-width="0.6"/>
+  <circle cx="421" cy="255.67" r="3.2" fill="#eb4125" stroke="#222" stroke-width="0.6"/>
+  <polyline fill="none" stroke="#f4b83f" stroke-width="2.4" points="93,422.33 175,380.67 257,339 339,255.67"/>
+  <circle cx="93" cy="422.33" r="3.2" fill="#f4b83f" stroke="#222" stroke-width="0.6"/>
+  <circle cx="175" cy="380.67" r="3.2" fill="#f4b83f" stroke="#222" stroke-width="0.6"/>
+  <circle cx="257" cy="339" r="3.2" fill="#f4b83f" stroke="#222" stroke-width="0.6"/>
+  <circle cx="339" cy="255.67" r="3.2" fill="#f4b83f" stroke="#222" stroke-width="0.6"/>
+  <rect x="496" y="48" width="468" height="452" rx="10" fill="#f7f3ea" stroke="#cfc6b6"/>
+  <text x="508" y="68" font-family="ui-sans-serif, sans-serif" font-size="12" font-weight="700" fill="#333">Temps en ms</text>
+  <rect x="508" y="76" width="294" height="22" fill="#e7e0d2"/>
+  <text x="599" y="91" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#333">C2/C3</text>
+  <text x="657" y="91" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#333">C2/C4</text>
+  <text x="715" y="91" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#333">C2/C5</text>
+  <text x="773" y="91" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#333">C2/G5</text>
+  <rect x="508" y="98" width="294" height="22" fill="#fffdf8"/>
+  <circle cx="520" cy="109" r="6" fill="#367e21" stroke="#222" stroke-width="0.8"/>
+  <text x="532" y="113" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">S5</text>
+  <text x="599" y="113" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">100</text>
+  <text x="657" y="113" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">150</text>
+  <text x="715" y="113" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">250</text>
+  <text x="773" y="113" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">400</text>
+  <rect x="508" y="120" width="294" height="22" fill="#f3eee4"/>
+  <circle cx="520" cy="131" r="6" fill="#59aef9" stroke="#222" stroke-width="0.8"/>
+  <text x="532" y="135" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">S6</text>
+  <text x="599" y="135" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">100</text>
+  <text x="657" y="135" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">150</text>
+  <text x="715" y="135" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">250</text>
+  <text x="773" y="135" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">400</text>
+  <rect x="508" y="142" width="294" height="22" fill="#fffdf8"/>
+  <circle cx="520" cy="153" r="6" fill="#3b5df6" stroke="#222" stroke-width="0.8"/>
+  <text x="532" y="157" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">S7</text>
+  <text x="599" y="157" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">50</text>
+  <text x="657" y="157" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">100</text>
+  <text x="715" y="157" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">200</text>
+  <text x="773" y="157" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">400</text>
+  <rect x="532" y="192" width="410" height="272" fill="#6f6f6f"/>
+  <line x1="532" y1="464" x2="942" y2="464" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="526" y="468" text-anchor="end" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">0</text>
+  <line x1="532" y1="396" x2="942" y2="396" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="526" y="400" text-anchor="end" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">100</text>
+  <line x1="532" y1="328" x2="942" y2="328" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="526" y="332" text-anchor="end" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">200</text>
+  <line x1="532" y1="260" x2="942" y2="260" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="526" y="264" text-anchor="end" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">300</text>
+  <line x1="532" y1="192" x2="942" y2="192" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="526" y="196" text-anchor="end" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">400</text>
+  <line x1="583.25" y1="192" x2="583.25" y2="464" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="583.25" y="480" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">C2/C3</text>
+  <line x1="685.75" y1="192" x2="685.75" y2="464" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="685.75" y="480" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">C2/C4</text>
+  <line x1="788.25" y1="192" x2="788.25" y2="464" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="788.25" y="480" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">C2/C5</text>
+  <line x1="890.75" y1="192" x2="890.75" y2="464" stroke="#9a9a9a" stroke-width="0.8"/>
+  <text x="890.75" y="480" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#333">C2/G5</text>
+  <polyline fill="none" stroke="#367e21" stroke-width="2.4" points="583.25,396 685.75,362 788.25,294 890.75,192"/>
+  <circle cx="583.25" cy="396" r="3.2" fill="#367e21" stroke="#222" stroke-width="0.6"/>
+  <circle cx="685.75" cy="362" r="3.2" fill="#367e21" stroke="#222" stroke-width="0.6"/>
+  <circle cx="788.25" cy="294" r="3.2" fill="#367e21" stroke="#222" stroke-width="0.6"/>
+  <circle cx="890.75" cy="192" r="3.2" fill="#367e21" stroke="#222" stroke-width="0.6"/>
+  <polyline fill="none" stroke="#59aef9" stroke-width="2.4" stroke-dasharray="6 4" points="583.25,396 685.75,362 788.25,294 890.75,192"/>
+  <circle cx="583.25" cy="396" r="3.2" fill="#59aef9" stroke="#222" stroke-width="0.6"/>
+  <circle cx="685.75" cy="362" r="3.2" fill="#59aef9" stroke="#222" stroke-width="0.6"/>
+  <circle cx="788.25" cy="294" r="3.2" fill="#59aef9" stroke="#222" stroke-width="0.6"/>
+  <circle cx="890.75" cy="192" r="3.2" fill="#59aef9" stroke="#222" stroke-width="0.6"/>
+  <polyline fill="none" stroke="#3b5df6" stroke-width="2.4" points="583.25,430 685.75,396 788.25,328 890.75,192"/>
+  <circle cx="583.25" cy="430" r="3.2" fill="#3b5df6" stroke="#222" stroke-width="0.6"/>
+  <circle cx="685.75" cy="396" r="3.2" fill="#3b5df6" stroke="#222" stroke-width="0.6"/>
+  <circle cx="788.25" cy="328" r="3.2" fill="#3b5df6" stroke="#222" stroke-width="0.6"/>
+  <circle cx="890.75" cy="192" r="3.2" fill="#3b5df6" stroke="#222" stroke-width="0.6"/>
+</svg>

@@ -3,15 +3,67 @@
 </script><link rel="stylesheet" href="/ComposeSiren/assets/search.css"><style>/* Landing page (content/index.md, layout: splash). Scoped to the splash layout and to .sd-* classes. */
 
 :root {
-  --sd-accent-1 : var(--nacara-primary);
-  --sd-accent-2 : #b845fc;
+  --mv-orange   : #ff6700;
+  --mv-amber    : #ffa922;
+  --mv-black    : #000;
+  --nacara-primary         : var(--mv-orange);
+  --nacara-primary-contrast: #fff;
+  --nacara-primary-subtle  : #fff1e6;
+  --nacara-note            : var(--mv-orange);
+  --sd-accent-1 : var(--mv-orange);
+  --sd-accent-2 : var(--mv-amber);
   --sd-grid     : color-mix(in oklab, var(--nacara-text) 7%, transparent);
   --sd-glow     : 18%;
 }
 :root[data-theme="dark"] {
-  --sd-accent-2 : #c77dff;
+  --nacara-primary         : var(--mv-amber);
+  --nacara-primary-contrast: #1a1208;
+  --nacara-primary-subtle  : #3a2410;
+  --nacara-note            : var(--mv-amber);
+  --sd-accent-1 : var(--mv-orange);
+  --sd-accent-2 : var(--mv-amber);
   --sd-grid     : color-mix(in oklab, var(--nacara-text) 6%, transparent);
   --sd-glow     : 26%;
+}
+
+.nacara-navbar {
+  background   : var(--mv-black);
+  border-bottom: 1px solid #222;
+  color        : #fff;
+}
+.nacara-navbar__brand,
+.nacara-navbar__link,
+.nacara-icon-button,
+.nacara-theme-select {
+  color: #fff;
+}
+.nacara-navbar__link:hover,
+.nacara-icon-button:hover {
+  background: #1a1a1a;
+  color     : #fff;
+}
+.nacara-navbar__link[aria-current="page"],
+.nacara-navbar__link[data-active="true"] {
+  color     : var(--mv-orange);
+  background: #1a1a1a;
+}
+.nacara-theme-select {
+  border-color: #333;
+  background  : #111;
+  color       : #fff;
+}
+.nacara-navbar .nacara-search__trigger {
+  border-color: #333;
+  background  : #111;
+  color       : #ddd;
+}
+.nacara-navbar .nacara-search__trigger:hover {
+  color: #fff;
+}
+.nacara-navbar .nacara-search__kbd {
+  border-color: #333;
+  background  : #000;
+  color       : #bbb;
 }
 
 body:has(.nacara-layout--splash) { overflow-x: clip; }
@@ -196,6 +248,188 @@ body:has(.nacara-layout--splash) { overflow-x: clip; }
   background   : var(--nacara-bg-subtle);
   color        : var(--nacara-text-muted);
 }
+
+/* ---- Composition method ---- */
+:root {
+  --sm-orange : var(--mv-orange);
+  --sm-cream  : color-mix(in oklab, var(--sm-orange) 10%, var(--nacara-bg-raised));
+}
+.nacara-content .sm-hero {
+  margin        : 0 0 2rem;
+  padding       : 1.4rem 1.4rem 1.2rem;
+  border        : 1px solid color-mix(in oklab, var(--sm-orange) 28%, var(--nacara-border));
+  border-radius : calc(var(--nacara-radius) + 4px);
+  background    :
+    radial-gradient(80% 80% at 100% 0%, color-mix(in oklab, var(--sm-orange) 16%, transparent), transparent 55%),
+    var(--nacara-bg-raised);
+}
+.nacara-content .sm-kicker {
+  margin        : 0 0 .4rem;
+  color         : var(--sm-orange);
+  font-size     : .82rem;
+  font-weight   : 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.nacara-content:has(.sm-hero) > h1 { display: none; }
+.nacara-content .sm-hero__title {
+  margin        : 0 0 .7rem;
+  font-size     : clamp(1.7rem, 1.3rem + 1.4vw, 2.35rem);
+  line-height   : 1.15;
+  letter-spacing: -.03em;
+  font-weight   : 750;
+  color         : var(--nacara-heading);
+}
+.nacara-content .sm-hero p { margin-top: 0; }
+.nacara-content .sm-hero > p:not(.sm-kicker):not(.sm-hero__title) {
+  max-width: 42rem;
+  color    : var(--nacara-text-muted);
+}
+.nacara-content .sm-hero img,
+.nacara-content .sm-figure img,
+.nacara-content .sm-split img,
+.nacara-content .sm-figure object,
+.nacara-content .sm-split object {
+  display      : block;
+  width        : 100%;
+  height       : auto;
+  border       : 1px solid var(--nacara-border);
+  border-radius: var(--nacara-radius);
+  background   : #f4efe4;
+}
+.nacara-content .sm-figure object,
+.nacara-content .sm-split object {
+  height: auto;
+}
+body[data-section="methode"] .nacara-content table {
+  display    : block;
+  overflow-x : auto;
+  font-size  : .92rem;
+}
+.nacara-content .sm-figure {
+  margin    : 1.4rem 0 1.8rem;
+  overflow-x: auto;
+}
+.nacara-content .sm-figure img[src$=".svg"] {
+  min-width: 42rem;
+}
+.nacara-content .sm-figure figcaption,
+.nacara-content .sm-split figcaption {
+  margin-top: .45rem;
+  color     : var(--nacara-text-muted);
+  font-size : .9rem;
+}
+.nacara-content .sm-cards {
+  display              : grid;
+  grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+  gap                  : 1rem;
+  margin               : .8rem 0 1.8rem;
+}
+body[data-section="methode"] .nacara-content h3 {
+  margin     : 1.6rem 0 .2rem;
+  color      : var(--sm-orange);
+  font-size  : 1.05rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.nacara-content a.sm-card {
+  display        : block;
+  padding        : 1.1rem 1.15rem 1.15rem;
+  border         : 1px solid var(--nacara-border);
+  border-radius  : var(--nacara-radius);
+  background     : var(--nacara-bg-raised);
+  color          : inherit;
+  text-decoration: none;
+  transition     : transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.nacara-content a.sm-card:hover {
+  transform   : translateY(-2px);
+  border-color: color-mix(in oklab, var(--sm-orange) 55%, var(--nacara-border));
+  box-shadow  : var(--nacara-shadow);
+}
+.nacara-content .sm-card__step {
+  color      : var(--sm-orange);
+  font-size  : .78rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.nacara-content .sm-card__title {
+  margin     : 0 0 .35rem;
+  font-weight: 700;
+  color      : var(--nacara-heading);
+}
+.nacara-content .sm-card__text {
+  color    : var(--nacara-text-muted);
+  font-size: .94rem;
+}
+.nacara-content .sm-split {
+  display              : grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap                  : 1.2rem;
+  align-items          : start;
+  margin               : 1.2rem 0 1.8rem;
+}
+.nacara-content .sm-note {
+  margin       : 1.2rem 0;
+  padding      : .9rem 1rem;
+  border-left  : 3px solid var(--sm-orange);
+  border-radius: var(--nacara-radius-sm);
+  background   : var(--sm-cream);
+}
+.nacara-content .sm-principles {
+  display              : grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap                  : .9rem;
+  margin               : 1rem 0 1.6rem;
+}
+.nacara-content .sm-principle {
+  padding      : 1rem 1.05rem;
+  border       : 1px solid var(--nacara-border);
+  border-radius: var(--nacara-radius);
+  background   : var(--nacara-bg-raised);
+}
+.nacara-content .sm-principle strong {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--sm-orange);
+}
+.nacara-content .sm-listen {
+  display  : flex;
+  flex-wrap: wrap;
+  gap      : .55rem;
+  margin   : .8rem 0 0;
+  padding  : 0;
+  list-style: none;
+}
+.nacara-content .sm-listen a {
+  display        : inline-flex;
+  padding        : .35rem .7rem;
+  border         : 1px solid var(--nacara-border);
+  border-radius  : 999px;
+  background     : var(--nacara-bg-raised);
+  text-decoration: none;
+}
+.nacara-content .sm-contact {
+  display              : grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap                  : 1.2rem;
+  align-items          : start;
+}
+.nacara-footer a {
+  color          : var(--nacara-primary);
+  text-decoration: none;
+}
+.nacara-footer a:hover { text-decoration: underline; }
+body[data-section="methode"] .nacara-sidebar__section > .nacara-sidebar__list {
+  margin-left : .85rem;
+  padding-left: .7rem;
+  border-left : 1px solid var(--nacara-border);
+}
+@media (max-width: 760px) {
+  .nacara-content .sm-split,
+  .nacara-content .sm-contact { grid-template-columns: 1fr; }
+}
 </style></head><body data-section="404.html"><a class="nacara-skip-link" href="#nacara-content">Skip to content</a><header class="nacara-navbar" role="banner"><button class="nacara-icon-button" type="button" data-nacara-menu-toggle="true" aria-label="Open the menu"><span><svg xmlns="http://www.w3.org/2000/svg"
                  viewBox="0 0 24 24"
                  fill="none"
@@ -203,7 +437,7 @@ body:has(.nacara-layout--splash) { overflow-x: clip; }
                  stroke-width="2"
                  stroke-linecap="round"
                  stroke-linejoin="round"
-                 aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span></button><a class="nacara-navbar__brand" href="/ComposeSiren/">ComposeSiren</a><ul class="nacara-navbar__items" role="navigation" aria-label="Main"><li><a class="nacara-navbar__link" href="/ComposeSiren/guide/getting-started/" data-active="false">Guide</a></li><li><a class="nacara-navbar__link" href="https://github.com/mecaviv/ComposeSiren/releases">Releases</a></li></ul><ul class="nacara-navbar__items nacara-navbar__items--end"><li><button class="nacara-search__trigger"
+                 aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span></button><a class="nacara-navbar__brand" href="/ComposeSiren/">ComposeSiren</a><ul class="nacara-navbar__items" role="navigation" aria-label="Main"><li><a class="nacara-navbar__link" href="/ComposeSiren/methode/" data-active="false">Composition method</a></li><li><a class="nacara-navbar__link" href="https://github.com/mecaviv/ComposeSiren/releases">Releases</a></li></ul><ul class="nacara-navbar__items nacara-navbar__items--end"><li><button class="nacara-search__trigger"
                         type="button"
                         data-nacara-search
                         data-bundle="/ComposeSiren/pagefind/"
@@ -213,7 +447,7 @@ body:has(.nacara-layout--splash) { overflow-x: clip; }
                      stroke="currentColor"
                      stroke-width="2"
                      stroke-linecap="round"
-                     aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><span class="nacara-search__kbd" data-nacara-search-shortcut>Ctrl K</span></button></li><li><a class="nacara-icon-button" href="https://github.com/mecaviv/ComposeSiren" aria-label="GitHub" title="GitHub"><span><svg xmlns="http://www.w3.org/2000/svg"
+                     aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><span class="nacara-search__kbd" data-nacara-search-shortcut>Ctrl K</span></button></li><li class="nacara-dropdown"><button class="nacara-navbar__link" type="button" data-nacara-dropdown="true" aria-expanded="false">English</button><ul class="nacara-dropdown__panel"><li><a class="nacara-dropdown__item" href="/ComposeSiren/" lang="en" aria-current="true"><span>English</span><span class="nacara-dropdown__description">Not translated yet</span></a></li><li><a class="nacara-dropdown__item" href="/ComposeSiren/fr/" lang="fr"><span>Français</span><span class="nacara-dropdown__description">Not translated yet</span></a></li></ul></li><li><a class="nacara-icon-button" href="https://github.com/mecaviv/ComposeSiren" aria-label="GitHub" title="GitHub"><span><svg xmlns="http://www.w3.org/2000/svg"
                  viewBox="0 0 16 16"
                  fill="currentColor"
-                 aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></span></a></li><li><select class="nacara-theme-select" data-nacara-theme="true" aria-label="Colour scheme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></li></ul></header><div class="nacara-layout nacara-layout--bare"><nav class="nacara-sidebar nacara-sidebar--drawer" aria-label="Section"><ul class="nacara-sidebar__sections"><li><a class="nacara-sidebar__link" href="/ComposeSiren/guide/getting-started/">Guide</a></li><li><a class="nacara-sidebar__link" href="https://github.com/mecaviv/ComposeSiren/releases">Releases</a></li></ul></nav><main id="nacara-content" tabIndex="-1" data-nacara-generated-by="theme.default"><div><p>The page you asked for is not here. It may have been renamed, or the link that brought you here may be out of date.</p><p><a href="/ComposeSiren/">Back to the start of the site</a></p></div></main></div><footer class="nacara-footer"><p>ComposeSiren · GPL-3.0 · Built with Nacara</p></footer><script src="/ComposeSiren/assets/nacara.b41588fb.js" defer="defer"></script><script src="/ComposeSiren/assets/search.js" defer="defer"></script></body></html>
+                 aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></span></a></li><li><select class="nacara-theme-select" data-nacara-theme="true" aria-label="Colour scheme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></li></ul></header><div class="nacara-layout nacara-layout--bare"><nav class="nacara-sidebar nacara-sidebar--drawer" aria-label="Section"><ul class="nacara-sidebar__sections"><li><a class="nacara-sidebar__link" href="/ComposeSiren/methode/">Composition method</a></li><li><a class="nacara-sidebar__link" href="https://github.com/mecaviv/ComposeSiren/releases">Releases</a></li></ul></nav><main id="nacara-content" tabIndex="-1" data-nacara-generated-by="theme.default"><div><p>The page you asked for is not here. It may have been renamed, or the link that brought you here may be out of date.</p><p><a href="/ComposeSiren/">Back to the start of the site</a></p></div></main></div><footer class="nacara-footer"><p><a href="/ComposeSiren/guide/getting-started/">Developer Guide</a> · ComposeSiren · GPL-3.0</p></footer><script src="/ComposeSiren/assets/nacara.b41588fb.js" defer="defer"></script><script src="/ComposeSiren/assets/search.js" defer="defer"></script><script src="/ComposeSiren/assets/locale.70407bb3.js" defer="defer"></script></body></html>
