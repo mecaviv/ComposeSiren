@@ -28,7 +28,7 @@ MidiIn::MidiIn(const std::function<void(int,int)> onVelocityChanged,
         ControlCh[7][i]=127.;
         ControlCh[12][i]=127.;
         ControlCh[13][i]=127.;
-        ControlCh[6][i]=60;
+        ControlCh[3][i]=60;
         volumefinalCh[i]=500.;
         MSBCh[i]=64;
         isEnVeilleCh[i]=1;
@@ -155,8 +155,8 @@ void MidiIn::HandleControlChange(int Ch, int value1, int value2) {
             case 5 :
                 ControlCh[5][Ch] = value2;
                 break;
-            case 6 :
-                ControlCh[6][Ch] = value2;
+            case 3 :
+                ControlCh[3][Ch] = value2;
                 break;
             case 7 : {
                 ControlCh[7][Ch] = value2 ;

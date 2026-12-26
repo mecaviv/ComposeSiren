@@ -184,7 +184,7 @@ impl MidiIn {
                 for cc in [1, 5, 9, 11, 15, 18, 20, 21, 22, 23, 72, 73, 92] {
                     self.control[cc] = 0.0;
                 }
-                self.control[6] = 64.0;
+                self.control[3] = 64.0;
                 self.control[12] = 127.0;
                 self.control[13] = 127.0;
                 self.control[17] = 100.0;
@@ -206,7 +206,7 @@ impl MidiIn {
                     self.is_attack_vibrato = false;
                 }
             }
-            5 | 6 | 16 | 72 | 73 | 92 => self.control[cc as usize] = v,
+            3 | 5 | 16 | 72 | 73 | 92 => self.control[cc as usize] = v,
             7 => {
                 self.control[7] = v;
                 self.volume_final = self.volume_of();
@@ -416,7 +416,7 @@ impl MidiIn {
             self.control[cc] = 0.0;
         }
         self.control[17] = 100.0;
-        self.control[6] = 64.0;
+        self.control[3] = 64.0;
         self.control[12] = 127.0;
         self.control[13] = 127.0;
         self.control[7] = 127.0;

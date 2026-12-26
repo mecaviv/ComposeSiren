@@ -141,8 +141,8 @@ void MidiIn::handleControlChange(int cc, int value) {
         case 5 : // portamento
             control[5] = value;
             break;
-        case 6 : // ??????????
-            control[6] = value;
+        case 3 : // stored
+            control[3] = value;
             break;
         case 7 : { // volume
             control[7] = value;
@@ -456,7 +456,7 @@ void MidiIn::resetControllers() {
     // Restore controllers and center bend without changing the held note or gate.
     for (int cc : {1, 5, 9, 11, 15, 18, 20, 21, 22, 23, 72, 73, 92})
         control[cc] = 0;
-    control[6] = 64;
+    control[3] = 64;
     control[12] = control[13] = 127;
     control[17] = 100;
     controlFinal = varVfo = varTremolo = tremolo = 0;
@@ -497,7 +497,7 @@ void MidiIn::resetSirene() {
     noteOnFinal = 0.0;
     volumeFinal = 0.0;
     controlFinal = 0;
-    control[6] = 64;
+    control[3] = 64;
     control[12] = 127.;
     control[13] = 127.;
     // why this ?
