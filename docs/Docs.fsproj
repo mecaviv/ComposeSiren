@@ -5,6 +5,8 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="Charts.fs" />
+    <Compile Include="GhostFigures.fs" />
     <Compile Include="Site.fs" />
   </ItemGroup>
   <ItemGroup>

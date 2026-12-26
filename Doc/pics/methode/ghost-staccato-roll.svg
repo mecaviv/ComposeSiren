@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 342" role="img" aria-label="Staccato : notes fantômes en violet, notes jouées en rouge">
+  <style>
+    .ghost { cursor: help; }
+    .ghost .tip { opacity: 0; pointer-events: none; }
+    .ghost:hover .tip, .ghost:focus .tip { opacity: 1; }
+    .ghost:hover rect.note, .ghost:focus rect.note { stroke: #fff; stroke-width: 1.6; }
+  </style>
+  <rect width="100%" height="100%" fill="#2b2b2b"/>
+  <rect x="0" y="0" width="78" height="280" fill="#d8d8d8"/>
+  <rect x="78" y="262" width="884" height="18" fill="#3c3c3c"/>
+  <rect x="0" y="262" width="78" height="18" fill="#ececec" stroke="#9a9a9a" stroke-width="0.4"/>
+  <line x1="78" y1="262" x2="962" y2="262" stroke="#4a4a4a" stroke-width="0.6"/>
+  <rect x="78" y="244" width="884" height="18" fill="#262626"/>
+  <rect x="0" y="244" width="78" height="18" fill="#3a3a3a" stroke="#9a9a9a" stroke-width="0.4"/>
+  <line x1="78" y1="244" x2="962" y2="244" stroke="#4a4a4a" stroke-width="0.6"/>
+  <rect x="78" y="226" width="884" height="18" fill="#3c3c3c"/>
+  <rect x="0" y="226" width="78" height="18" fill="#ececec" stroke="#9a9a9a" stroke-width="0.4"/>
+  <line x1="78" y1="226" x2="962" y2="226" stroke="#4a4a4a" stroke-width="0.6"/>
+  <rect x="78" y="208" width="884" height="18" fill="#3c3c3c"/>
+  <rect x="0" y="208" width="78" height="18" fill="#ececec" stroke="#9a9a9a" stroke-width="0.4"/>
+  <text x="70" y="220.6" text-anchor="end" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#222">C4</text>
+  <line x1="78" y1="208" x2="962" y2="208" stroke="#4a4a4a" stroke-width="0.6"/>
+  <rect x="78" y="190" width="884" height="18" fill="#262626"/>
+  <rect x="0" y="190" width="78" height="18" fill="#3a3a3a" stroke="#9a9a9a" stroke-width="0.4"/>
+  <line x1="78" y1="190" x2="962" y2="190" stroke="#4a4a4a" stroke-width="0.6"/>
+  <rect x="78" y="172" width="884" height="18" fill="#3c3c3c"/>
+  <rect x="0" y="172" width="78" height="18" fill="#ececec" stroke="#9a9a9a" stroke-width="0.4"/>
+  <line x1="78" y1="172" x2="962" y2="172" stroke="#4a4a4a" stroke-width="0.6"/>
+  <rect x="78" y="154" width="884" height="18" fill="#262626"/>
+  <rect x="0" y="154" width="78" height="18" fill="#3a3a3a" stroke="#9a9a9a" stroke-width="0.4"/>
+  <line x1="78" y1="154" x2="962" y2="154" stroke="#4a4a4a" stroke-width="0.6"/>
+  <rect x="78" y="136" width="884" height="18" fill="#3c3c3c"/>
+  <rect x="0" y="136" width="78" height="18" fill="#ececec" stroke="#9a9a9a" stroke-width="0.4"/>
+  <line x1="78" y1="136" x2="962" y2="136" stroke="#4a4a4a" stroke-width="0.6"/>
+  <rect x="78" y="118" width="884" height="18" fill="#3c3c3c"/>
+  <rect x="0" y="118" width="78" height="18" fill="#ececec" stroke="#9a9a9a" stroke-width="0.4"/>
+  <line x1="78" y1="118" x2="962" y2="118" stroke="#4a4a4a" stroke-width="0.6"/>
+  <rect x="78" y="100" width="884" height="18" fill="#262626"/>
+  <rect x="0" y="100" width="78" height="18" fill="#3a3a3a" stroke="#9a9a9a" stroke-width="0.4"/>
+  <line x1="78" y1="100" x2="962" y2="100" stroke="#4a4a4a" stroke-width="0.6"/>
+  <rect x="78" y="82" width="884" height="18" fill="#3c3c3c"/>
+  <rect x="0" y="82" width="78" height="18" fill="#ececec" stroke="#9a9a9a" stroke-width="0.4"/>
+  <line x1="78" y1="82" x2="962" y2="82" stroke="#4a4a4a" stroke-width="0.6"/>
+  <rect x="78" y="64" width="884" height="18" fill="#262626"/>
+  <rect x="0" y="64" width="78" height="18" fill="#3a3a3a" stroke="#9a9a9a" stroke-width="0.4"/>
+  <line x1="78" y1="64" x2="962" y2="64" stroke="#4a4a4a" stroke-width="0.6"/>
+  <rect x="78" y="46" width="884" height="18" fill="#3c3c3c"/>
+  <rect x="0" y="46" width="78" height="18" fill="#ececec" stroke="#9a9a9a" stroke-width="0.4"/>
+  <line x1="78" y1="46" x2="962" y2="46" stroke="#4a4a4a" stroke-width="0.6"/>
+  <rect x="78" y="28" width="884" height="18" fill="#262626"/>
+  <rect x="0" y="28" width="78" height="18" fill="#3a3a3a" stroke="#9a9a9a" stroke-width="0.4"/>
+  <line x1="78" y1="28" x2="962" y2="28" stroke="#4a4a4a" stroke-width="0.6"/>
+  <line x1="78" y1="28" x2="78" y2="280" stroke="#444" stroke-width="0.8"/>
+  <line x1="188.5" y1="28" x2="188.5" y2="280" stroke="#444" stroke-width="0.8"/>
+  <line x1="299" y1="28" x2="299" y2="280" stroke="#444" stroke-width="0.8"/>
+  <line x1="409.5" y1="28" x2="409.5" y2="280" stroke="#444" stroke-width="0.8"/>
+  <line x1="520" y1="28" x2="520" y2="280" stroke="#444" stroke-width="0.8"/>
+  <line x1="630.5" y1="28" x2="630.5" y2="280" stroke="#444" stroke-width="0.8"/>
+  <line x1="741" y1="28" x2="741" y2="280" stroke="#444" stroke-width="0.8"/>
+  <line x1="851.5" y1="28" x2="851.5" y2="280" stroke="#444" stroke-width="0.8"/>
+  <line x1="962" y1="28" x2="962" y2="280" stroke="#444" stroke-width="0.8"/>
+  <polyline fill="none" stroke="#f0d24a" stroke-width="2.4" points="100.1,217 337.68,217 362.54,127 503.43,127 514.48,91 669.18,91 694.04,181 928.85,181"/>
+  <rect x="122.2" y="209" width="41.99" height="16" rx="2" fill="#e23b3b"/>
+  <g class="ghost" tabindex="0">
+    <title>Note fantôme</title>
+    <rect class="note" x="337.68" y="119" width="35.36" height="16" rx="2" fill="#8b5cf6"/>
+    <g class="tip">
+      <rect x="303.76" y="82" width="103.2" height="22" rx="5" fill="#3b2a55"/>
+      <text x="355.36" y="97" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#fff">Note fantôme</text>
+    </g>
+  </g>
+  <rect x="392.93" y="119" width="39.78" height="16" rx="2" fill="#e23b3b"/>
+  <g class="ghost" tabindex="0">
+    <title>Note fantôme</title>
+    <rect class="note" x="503.43" y="83" width="35.36" height="16" rx="2" fill="#8b5cf6"/>
+    <g class="tip">
+      <rect x="469.51" y="46" width="103.2" height="22" rx="5" fill="#3b2a55"/>
+      <text x="521.11" y="61" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#fff">Note fantôme</text>
+    </g>
+  </g>
+  <rect x="558.68" y="83" width="39.78" height="16" rx="2" fill="#e23b3b"/>
+  <g class="ghost" tabindex="0">
+    <title>Note fantôme</title>
+    <rect class="note" x="669.18" y="173" width="35.36" height="16" rx="2" fill="#8b5cf6"/>
+    <g class="tip">
+      <rect x="635.26" y="136" width="103.2" height="22" rx="5" fill="#3b2a55"/>
+      <text x="686.86" y="151" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#fff">Note fantôme</text>
+    </g>
+  </g>
+  <rect x="729.95" y="173" width="44.2" height="16" rx="2" fill="#e23b3b"/>
+  <rect x="78" y="280" width="884" height="46" fill="#242424"/>
+  <rect x="122.2" y="286" width="3" height="34" fill="#e23b3b"/>
+  <rect x="392.93" y="286" width="3" height="34" fill="#e23b3b"/>
+  <rect x="558.68" y="286" width="3" height="34" fill="#e23b3b"/>
+  <rect x="729.95" y="286" width="3" height="34" fill="#e23b3b"/>
+  <text x="90" y="328" font-family="ui-sans-serif, sans-serif" font-size="13" fill="#f5d76e">Vitesse moteur</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 190" role="img" aria-label="Phrase jouée en staccato">
+  <style>
+    @font-face {
+      font-family: Bravura;
+      src: url("../fonts/Bravura.otf") format("opentype");
+    }
+    .bravura { font-family: Bravura, serif; }
+    .ghost { cursor: help; }
+    .ghost .tip { opacity: 0; pointer-events: none; }
+    .ghost:hover .tip, .ghost:focus .tip { opacity: 1; }
+    .ghost:hover .hit, .ghost:focus .hit { fill: #f3e8ff; }
+  </style>
+  <rect width="100%" height="100%" fill="#f7f1de"/>
+  <line x1="18" y1="58" x2="502" y2="58" stroke="#1d1d1d" stroke-width="1.15"/>
+  <line x1="18" y1="69" x2="502" y2="69" stroke="#1d1d1d" stroke-width="1.15"/>
+  <line x1="18" y1="80" x2="502" y2="80" stroke="#1d1d1d" stroke-width="1.15"/>
+  <line x1="18" y1="91" x2="502" y2="91" stroke="#1d1d1d" stroke-width="1.15"/>
+  <line x1="18" y1="102" x2="502" y2="102" stroke="#1d1d1d" stroke-width="1.15"/>
+  <text class="bravura" x="26" y="91" font-size="44" fill="#1d1d1d">&#xE050;</text>
+  <text class="bravura" x="62" y="80" font-size="44" fill="#1d1d1d">&#xE260;</text>
+  <line x1="122" y1="113" x2="146" y2="113" stroke="#1d1d1d" stroke-width="1.2"/>
+  <line x1="141.2" y1="113" x2="141.2" y2="79" stroke="#1d1d1d" stroke-width="1.35"/>
+  <text class="bravura" x="130" y="113" font-size="44" fill="#1d1d1d">&#xE0A4;</text>
+  <circle cx="136" cy="127" r="1.7" fill="#1d1d1d"/>
+  <line x1="219.2" y1="96.5" x2="219.2" y2="62.5" stroke="#1d1d1d" stroke-width="1.35"/>
+  <text class="bravura" x="208" y="96.5" font-size="44" fill="#1d1d1d">&#xE0A4;</text>
+  <circle cx="214" cy="110.5" r="1.7" fill="#1d1d1d"/>
+  <line x1="269.2" y1="91" x2="269.2" y2="57" stroke="#1d1d1d" stroke-width="1.35"/>
+  <text class="bravura" x="258" y="91" font-size="44" fill="#1d1d1d">&#xE0A4;</text>
+  <circle cx="264" cy="105" r="1.7" fill="#1d1d1d"/>
+  <line x1="337.2" y1="107.5" x2="337.2" y2="73.5" stroke="#1d1d1d" stroke-width="1.35"/>
+  <text class="bravura" x="326" y="107.5" font-size="44" fill="#1d1d1d">&#xE0A3;</text>
+  <circle cx="332" cy="121.5" r="1.7" fill="#1d1d1d"/>
+  <polygon points="219.2,59.75 269.2,59.75 269.2,63.95 219.2,63.95" fill="#1d1d1d"/>
+  <line x1="492" y1="58" x2="492" y2="102" stroke="#1d1d1d" stroke-width="1.6"/>
+</svg>

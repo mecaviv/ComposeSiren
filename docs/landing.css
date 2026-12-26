@@ -1,15 +1,67 @@
 /* Landing page (content/index.md, layout: splash). Scoped to the splash layout and to .sd-* classes. */
 
 :root {
-  --sd-accent-1 : var(--nacara-primary);
-  --sd-accent-2 : #b845fc;
+  --mv-orange   : #ff6700;
+  --mv-amber    : #ffa922;
+  --mv-black    : #000;
+  --nacara-primary         : var(--mv-orange);
+  --nacara-primary-contrast: #fff;
+  --nacara-primary-subtle  : #fff1e6;
+  --nacara-note            : var(--mv-orange);
+  --sd-accent-1 : var(--mv-orange);
+  --sd-accent-2 : var(--mv-amber);
   --sd-grid     : color-mix(in oklab, var(--nacara-text) 7%, transparent);
   --sd-glow     : 18%;
 }
 :root[data-theme="dark"] {
-  --sd-accent-2 : #c77dff;
+  --nacara-primary         : var(--mv-amber);
+  --nacara-primary-contrast: #1a1208;
+  --nacara-primary-subtle  : #3a2410;
+  --nacara-note            : var(--mv-amber);
+  --sd-accent-1 : var(--mv-orange);
+  --sd-accent-2 : var(--mv-amber);
   --sd-grid     : color-mix(in oklab, var(--nacara-text) 6%, transparent);
   --sd-glow     : 26%;
+}
+
+.nacara-navbar {
+  background   : var(--mv-black);
+  border-bottom: 1px solid #222;
+  color        : #fff;
+}
+.nacara-navbar__brand,
+.nacara-navbar__link,
+.nacara-icon-button,
+.nacara-theme-select {
+  color: #fff;
+}
+.nacara-navbar__link:hover,
+.nacara-icon-button:hover {
+  background: #1a1a1a;
+  color     : #fff;
+}
+.nacara-navbar__link[aria-current="page"],
+.nacara-navbar__link[data-active="true"] {
+  color     : var(--mv-orange);
+  background: #1a1a1a;
+}
+.nacara-theme-select {
+  border-color: #333;
+  background  : #111;
+  color       : #fff;
+}
+.nacara-navbar .nacara-search__trigger {
+  border-color: #333;
+  background  : #111;
+  color       : #ddd;
+}
+.nacara-navbar .nacara-search__trigger:hover {
+  color: #fff;
+}
+.nacara-navbar .nacara-search__kbd {
+  border-color: #333;
+  background  : #000;
+  color       : #bbb;
 }
 
 body:has(.nacara-layout--splash) { overflow-x: clip; }
@@ -193,4 +245,186 @@ body:has(.nacara-layout--splash) { overflow-x: clip; }
   border-radius: var(--nacara-radius-sm);
   background   : var(--nacara-bg-subtle);
   color        : var(--nacara-text-muted);
+}
+
+/* ---- Composition method ---- */
+:root {
+  --sm-orange : var(--mv-orange);
+  --sm-cream  : color-mix(in oklab, var(--sm-orange) 10%, var(--nacara-bg-raised));
+}
+.nacara-content .sm-hero {
+  margin        : 0 0 2rem;
+  padding       : 1.4rem 1.4rem 1.2rem;
+  border        : 1px solid color-mix(in oklab, var(--sm-orange) 28%, var(--nacara-border));
+  border-radius : calc(var(--nacara-radius) + 4px);
+  background    :
+    radial-gradient(80% 80% at 100% 0%, color-mix(in oklab, var(--sm-orange) 16%, transparent), transparent 55%),
+    var(--nacara-bg-raised);
+}
+.nacara-content .sm-kicker {
+  margin        : 0 0 .4rem;
+  color         : var(--sm-orange);
+  font-size     : .82rem;
+  font-weight   : 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.nacara-content:has(.sm-hero) > h1 { display: none; }
+.nacara-content .sm-hero__title {
+  margin        : 0 0 .7rem;
+  font-size     : clamp(1.7rem, 1.3rem + 1.4vw, 2.35rem);
+  line-height   : 1.15;
+  letter-spacing: -.03em;
+  font-weight   : 750;
+  color         : var(--nacara-heading);
+}
+.nacara-content .sm-hero p { margin-top: 0; }
+.nacara-content .sm-hero > p:not(.sm-kicker):not(.sm-hero__title) {
+  max-width: 42rem;
+  color    : var(--nacara-text-muted);
+}
+.nacara-content .sm-hero img,
+.nacara-content .sm-figure img,
+.nacara-content .sm-split img,
+.nacara-content .sm-figure object,
+.nacara-content .sm-split object {
+  display      : block;
+  width        : 100%;
+  height       : auto;
+  border       : 1px solid var(--nacara-border);
+  border-radius: var(--nacara-radius);
+  background   : #f4efe4;
+}
+.nacara-content .sm-figure object,
+.nacara-content .sm-split object {
+  height: auto;
+}
+body[data-section="methode"] .nacara-content table {
+  display    : block;
+  overflow-x : auto;
+  font-size  : .92rem;
+}
+.nacara-content .sm-figure {
+  margin    : 1.4rem 0 1.8rem;
+  overflow-x: auto;
+}
+.nacara-content .sm-figure img[src$=".svg"] {
+  min-width: 42rem;
+}
+.nacara-content .sm-figure figcaption,
+.nacara-content .sm-split figcaption {
+  margin-top: .45rem;
+  color     : var(--nacara-text-muted);
+  font-size : .9rem;
+}
+.nacara-content .sm-cards {
+  display              : grid;
+  grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+  gap                  : 1rem;
+  margin               : .8rem 0 1.8rem;
+}
+body[data-section="methode"] .nacara-content h3 {
+  margin     : 1.6rem 0 .2rem;
+  color      : var(--sm-orange);
+  font-size  : 1.05rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.nacara-content a.sm-card {
+  display        : block;
+  padding        : 1.1rem 1.15rem 1.15rem;
+  border         : 1px solid var(--nacara-border);
+  border-radius  : var(--nacara-radius);
+  background     : var(--nacara-bg-raised);
+  color          : inherit;
+  text-decoration: none;
+  transition     : transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.nacara-content a.sm-card:hover {
+  transform   : translateY(-2px);
+  border-color: color-mix(in oklab, var(--sm-orange) 55%, var(--nacara-border));
+  box-shadow  : var(--nacara-shadow);
+}
+.nacara-content .sm-card__step {
+  color      : var(--sm-orange);
+  font-size  : .78rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.nacara-content .sm-card__title {
+  margin     : 0 0 .35rem;
+  font-weight: 700;
+  color      : var(--nacara-heading);
+}
+.nacara-content .sm-card__text {
+  color    : var(--nacara-text-muted);
+  font-size: .94rem;
+}
+.nacara-content .sm-split {
+  display              : grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap                  : 1.2rem;
+  align-items          : start;
+  margin               : 1.2rem 0 1.8rem;
+}
+.nacara-content .sm-note {
+  margin       : 1.2rem 0;
+  padding      : .9rem 1rem;
+  border-left  : 3px solid var(--sm-orange);
+  border-radius: var(--nacara-radius-sm);
+  background   : var(--sm-cream);
+}
+.nacara-content .sm-principles {
+  display              : grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap                  : .9rem;
+  margin               : 1rem 0 1.6rem;
+}
+.nacara-content .sm-principle {
+  padding      : 1rem 1.05rem;
+  border       : 1px solid var(--nacara-border);
+  border-radius: var(--nacara-radius);
+  background   : var(--nacara-bg-raised);
+}
+.nacara-content .sm-principle strong {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--sm-orange);
+}
+.nacara-content .sm-listen {
+  display  : flex;
+  flex-wrap: wrap;
+  gap      : .55rem;
+  margin   : .8rem 0 0;
+  padding  : 0;
+  list-style: none;
+}
+.nacara-content .sm-listen a {
+  display        : inline-flex;
+  padding        : .35rem .7rem;
+  border         : 1px solid var(--nacara-border);
+  border-radius  : 999px;
+  background     : var(--nacara-bg-raised);
+  text-decoration: none;
+}
+.nacara-content .sm-contact {
+  display              : grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap                  : 1.2rem;
+  align-items          : start;
+}
+.nacara-footer a {
+  color          : var(--nacara-primary);
+  text-decoration: none;
+}
+.nacara-footer a:hover { text-decoration: underline; }
+body[data-section="methode"] .nacara-sidebar__section > .nacara-sidebar__list {
+  margin-left : .85rem;
+  padding-left: .7rem;
+  border-left : 1px solid var(--nacara-border);
+}
+@media (max-width: 760px) {
+  .nacara-content .sm-split,
+  .nacara-content .sm-contact { grid-template-columns: 1fr; }
 }

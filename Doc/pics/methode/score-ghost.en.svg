@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 214" role="img" aria-label="Phrase with a ghost note and shutter-opening slurs">
+  <style>
+    @font-face {
+      font-family: Bravura;
+      src: url("../fonts/Bravura.otf") format("opentype");
+    }
+    .bravura { font-family: Bravura, serif; }
+    .ghost { cursor: help; }
+    .ghost .tip { opacity: 0; pointer-events: none; }
+    .ghost:hover .tip, .ghost:focus .tip { opacity: 1; }
+    .ghost:hover .hit, .ghost:focus .hit { fill: #f3e8ff; }
+  </style>
+  <rect width="100%" height="100%" fill="#f7f1de"/>
+  <line x1="18" y1="58" x2="742" y2="58" stroke="#1d1d1d" stroke-width="1.15"/>
+  <line x1="18" y1="69" x2="742" y2="69" stroke="#1d1d1d" stroke-width="1.15"/>
+  <line x1="18" y1="80" x2="742" y2="80" stroke="#1d1d1d" stroke-width="1.15"/>
+  <line x1="18" y1="91" x2="742" y2="91" stroke="#1d1d1d" stroke-width="1.15"/>
+  <line x1="18" y1="102" x2="742" y2="102" stroke="#1d1d1d" stroke-width="1.15"/>
+  <text class="bravura" x="26" y="91" font-size="44" fill="#1d1d1d">&#xE050;</text>
+  <text class="bravura" x="62" y="80" font-size="44" fill="#1d1d1d">&#xE260;</text>
+  <text class="bravura" x="86" y="69" font-size="44" fill="#1d1d1d">&#xE084;</text>
+  <text class="bravura" x="86" y="91" font-size="44" fill="#1d1d1d">&#xE080;</text>
+  <text x="168" y="36" font-family="Georgia, serif" font-size="20" font-style="italic" fill="#1d1d1d">Ghost note</text>
+  <line x1="160" y1="113" x2="184" y2="113" stroke="#1d1d1d" stroke-width="1.2"/>
+  <line x1="179.2" y1="113" x2="179.2" y2="79" stroke="#1d1d1d" stroke-width="1.35"/>
+  <g class="ghost" tabindex="0">
+    <title>Ghost note</title>
+    <rect class="hit" x="160" y="97" width="28" height="32" rx="4" fill="transparent"/>
+    <text class="bravura" x="168" y="113" font-size="44" fill="#7c3aed">&#xE0A9;</text>
+    <g class="tip">
+      <rect x="129.5" y="71" width="89" height="22" rx="5" fill="#3b2a55"/>
+      <text x="174" y="86" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#fff">Ghost note</text>
+    </g>
+  </g>
+  <text class="bravura" x="268" y="80" font-size="44" fill="#1d1d1d">&#xE4E5;</text>
+  <path d="M 176 129 Q 226 151 276 129" fill="none" stroke="#1d1d1d" stroke-width="1.5"/>
+  <line x1="340" y1="58" x2="340" y2="102" stroke="#1d1d1d" stroke-width="1.4"/>
+  <line x1="422" y1="113" x2="446" y2="113" stroke="#1d1d1d" stroke-width="1.2"/>
+  <line x1="441.2" y1="113" x2="441.2" y2="79" stroke="#1d1d1d" stroke-width="1.35"/>
+  <text class="bravura" x="430" y="113" font-size="44" fill="#1d1d1d">&#xE0A4;</text>
+  <line x1="519.2" y1="96.5" x2="519.2" y2="62.5" stroke="#1d1d1d" stroke-width="1.35"/>
+  <text class="bravura" x="508" y="96.5" font-size="44" fill="#1d1d1d">&#xE0A4;</text>
+  <line x1="569.2" y1="91" x2="569.2" y2="57" stroke="#1d1d1d" stroke-width="1.35"/>
+  <text class="bravura" x="558" y="91" font-size="44" fill="#1d1d1d">&#xE0A4;</text>
+  <line x1="637.2" y1="107.5" x2="637.2" y2="73.5" stroke="#1d1d1d" stroke-width="1.35"/>
+  <text class="bravura" x="626" y="107.5" font-size="44" fill="#1d1d1d">&#xE0A3;</text>
+  <polygon points="519.2,59.75 569.2,59.75 569.2,63.95 519.2,63.95" fill="#1d1d1d"/>
+  <path d="M 438 131 Q 538 153 638 131" fill="none" stroke="#1d1d1d" stroke-width="1.5"/>
+  <line x1="732" y1="58" x2="732" y2="102" stroke="#1d1d1d" stroke-width="1.6"/>
+</svg>

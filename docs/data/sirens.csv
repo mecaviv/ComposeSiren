@@ -1,0 +1,8 @@
+id,title,category,pitch_order,colour
+S1,Alto 1,Alto,2,#fbeb4f
+S2,Alto 2,Alto,3,#64d940
+S3,Bass,Bass,0,#eb4125
+S4,Tenor,Tenor,1,#f4b83f
+S5,Soprano 1,Soprano,4,#367e21
+S6,Soprano 2,Soprano,5,#59aef9
+S7,Piccolo,Piccolo,6,#3b5df6

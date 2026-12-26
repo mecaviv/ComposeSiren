@@ -9,6 +9,7 @@ layout: splash
 <p>A suite of 2 audio and MIDI virtual instrument plugins that synthesize sounds of musical sirens made by Mécanique Vivante. Their physical properties and sound are simulated in real-time from actual captured data.</p>
 <div class="sd-hero__actions">
 <a class="sd-btn sd-btn--primary" href="/ComposeSiren/guide/getting-started/">Get started →</a>
+<a class="sd-btn sd-btn--secondary" href="/ComposeSiren/methode/">Composition method</a>
 <a class="sd-btn sd-btn--secondary" href="https://github.com/mecaviv/ComposeSiren/releases">Download</a>
 <a class="sd-btn sd-btn--secondary" href="https://github.com/mecaviv/ComposeSiren">GitHub</a>
 </div>

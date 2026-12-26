@@ -1,0 +1,6 @@
+category,note_min,note_max,note_min_clipped,note_max_clipped,real_note_min,real_note_max
+Bass,12,65,12,64,5,65
+Tenor,12,67,12,65,7,67
+Alto,12,74,12,72,7,74
+Soprano,24,82,24,78,24,82
+Piccolo,36,82,36,78,26,83
