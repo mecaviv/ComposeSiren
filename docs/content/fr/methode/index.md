@@ -7,7 +7,7 @@ order: 1
 <div class="sm-hero">
 <p class="sm-kicker">Mécanique Vivante</p>
 <p class="sm-hero__title">Méthode de composition pour l'orchestre des sirènes musicales</p>
-<p>Cette méthode présente le fonctionnement des sirènes, l'orchestre, les contrôleurs MIDI et les gestes d'écriture propres à ces instruments, notamment les ghost notes.</p>
+<p>Cette méthode présente le fonctionnement des sirènes, la composition de l'orchestre, les contrôleurs MIDI et les gestes d'écriture propres à ces instruments, notamment les ghost notes.</p>
 <img src="/ComposeSiren/methode/orchestre-cover.jpg" alt="L'orchestre des sept sirènes musicales">
 </div>
 
@@ -20,19 +20,19 @@ order: 1
 <div class="sm-cards">
 <a class="sm-card" href="./fonctionnement/">
 <div class="sm-card__title">Principe et fonctionnement d'une sirène</div>
-<div class="sm-card__text">De la sirène classique à la sirène musicale : turbine, volets et sourdines.</div>
+<div class="sm-card__text">De la sirène classique à la sirène musicale. Turbine asservie, volets obturateurs et sourdines dynamiques.</div>
 </a>
 <a class="sm-card" href="./orchestre/">
 <div class="sm-card__title">Présentation de l'orchestre</div>
-<div class="sm-card__text">Les sept sirènes, leurs registres, et les outils pour composer sans l'orchestre physique.</div>
+<div class="sm-card__text">Les 7 sirènes, leurs registres et les outils pour composer sans l'orchestre physique.</div>
 </a>
 <a class="sm-card" href="./tessiture/">
 <div class="sm-card__title">Tessiture et temps de réponse</div>
-<div class="sm-card__text">Ambitus réel et logiciel, et inertie mécanique de chaque modèle.</div>
+<div class="sm-card__text">Ambitus réel et logiciel. Inertie mécanique de chaque modèle.</div>
 </a>
 <a class="sm-card" href="./controleurs/">
 <div class="sm-card__title">Contrôleurs et répertoire</div>
-<div class="sm-card__text">Canaux MIDI, tableau des contrôleurs, et pièces à écouter.</div>
+<div class="sm-card__text">Canaux MIDI, tableau des contrôleurs et pièces à écouter.</div>
 </a>
 </div>
 

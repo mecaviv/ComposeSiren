@@ -6,7 +6,7 @@ order: 3
 <div class="sm-hero">
 <p class="sm-kicker">Description de l'orchestre</p>
 <p class="sm-hero__title">Présentation de l'orchestre</p>
-<p>Sept sirènes, sept registres, et 71 systèmes mécaniques asservis pilotés en temps réel.</p>
+<p>Sept sirènes, cinq registres, et 71 systèmes mécaniques asservis pilotés en temps réel.</p>
 </div>
 
 <figure class="sm-figure">
