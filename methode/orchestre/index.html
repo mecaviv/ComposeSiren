@@ -396,18 +396,29 @@ body[data-section="methode"] .nacara-content h3 {
 .nacara-content .sm-listen {
   display  : flex;
   flex-wrap: wrap;
-  gap      : .55rem;
+  gap      : .7rem;
   margin   : .8rem 0 0;
   padding  : 0;
   list-style: none;
 }
-.nacara-content .sm-listen a {
+.nacara-content .sm-listen li {
+  display       : flex;
+  flex-direction: column;
+  gap           : .2rem;
+}
+.nacara-content .sm-listen a,
+.nacara-content .sm-listen__title {
   display        : inline-flex;
   padding        : .35rem .7rem;
   border         : 1px solid var(--nacara-border);
   border-radius  : 999px;
   background     : var(--nacara-bg-raised);
   text-decoration: none;
+}
+.nacara-content .sm-listen span:not(.sm-listen__title) {
+  padding-left: .7rem;
+  color       : var(--nacara-text-muted, var(--nacara-text));
+  font-size   : .85rem;
 }
 .nacara-content .sm-contact {
   display              : grid;
