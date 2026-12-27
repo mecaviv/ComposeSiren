@@ -65,6 +65,7 @@ fn time_scaling_is_rust_exact_at_44k_without_vibrato() {
     let exact = render(&lib, SirenId::S3, &DspSettings::default(), 44100.0, 66, 3 * 44100);
     let mut time_settings = variant("rust-time").unwrap().dsp_settings().unwrap();
     time_settings.position_spectrum = false;
+    time_settings.extend_tessiture = false;
     let time = render(&lib, SirenId::S3, &time_settings, 44100.0, 66, 3 * 44100);
     assert!(exact.iter().zip(&time).all(|(a, b)| a.to_bits() == b.to_bits()));
 }

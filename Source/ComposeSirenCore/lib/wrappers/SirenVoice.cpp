@@ -7,6 +7,9 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#if COMPOSESIREN_RUST_DSP
+#include "lib/definitions/generated/SirenMetadata.h"
+#endif
 
 #if COMPOSESIREN_RUST_DSP
 SirenVoiceUnit::SirenVoiceUnit(sirenId sid, const std::string& resourcesPath, const cs::DspChoice& choice) :
@@ -27,6 +30,15 @@ SirenVoiceUnit::SirenVoiceUnit(sirenId sid, const std::string& resourcesPath) :
     maxNote = get<1>(maxRange) + 12;
 
 #if COMPOSESIREN_RUST_DSP
+    if (!choice.isCpp() && choice.variant != "rust-exact") {
+        const auto name = std::string("S") + std::to_string(static_cast<int>(id) + 1);
+        for (const auto& s : mecaviv::metadata::sirens) {
+            if (s.id != name) continue;
+            for (const auto& c : mecaviv::metadata::sirenCategories) {
+                if (c.name == s.category) maxNote = c.realNoteMax + 12;
+            }
+        }
+    }
     if (!choice.isCpp()) {
         const std::string name = "S" + std::to_string(static_cast<int>(id) + 1);
         rustSiren.reset(csr_siren_new(resourcesPath.c_str(), name.c_str(), choice.variant.c_str(), choice.dataset.c_str()));

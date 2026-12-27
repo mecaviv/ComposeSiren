@@ -34,6 +34,9 @@ pub struct DspSettings {
     pub smoothing: f64,
     /// `trio.*`; `None`: the plugin's synthesis (`trio.kernel` = `off`)
     pub trio: Option<Trio>,
+    /// Play the tessiture réelle by pitch-shifting the closest note that has
+    /// frames. Off for the bit-exact port.
+    pub extend_tessiture: bool,
 }
 
 impl Default for DspSettings {
@@ -51,6 +54,7 @@ impl Default for DspSettings {
             glide: true,
             smoothing: 0.001,
             trio: None,
+            extend_tessiture: false,
         }
     }
 }
@@ -185,6 +189,7 @@ impl DspSettings {
     pub fn apply(&self, v: &mut Voice) {
         v.set_timing(self.timing);
         v.glide = self.glide;
+        v.set_extend_tessiture(self.extend_tessiture);
         self.apply_synthesis(&mut v.siren);
     }
 
@@ -213,6 +218,7 @@ impl DspSettings {
         };
         s.set_trio(self.trio.clone());
         s.skip_silent = self.skip_silent;
+        s.extend_tessiture = self.extend_tessiture;
     }
 }
 
@@ -239,6 +245,7 @@ impl Variant {
         let mut settings = DspSettings::from_pairs(self.settings.iter().copied())?;
         settings.continuous_vibrato = self.engine == Engine::Rust && settings.timing == Timing::Time;
         settings.position_spectrum = self.id == "rust-time";
+        settings.extend_tessiture = self.engine == Engine::Rust && self.id != "rust-exact";
         Ok(settings)
     }
 }

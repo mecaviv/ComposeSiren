@@ -20,6 +20,8 @@
 #include <juce_gui_basics/juce_gui_basics.h>
 #include "../lib/definitions/sirenProperties.h"
 #include "../lib/definitions/palette.h"
+#include "../lib/definitions/generated/SirenMetadata.h"
+#include "../lib/settings/Settings.h"
 #include "../colourUtilities.h"
 #include "LookAndFeels.h"
 #include "VoiceManagerState.h"
@@ -401,13 +403,16 @@ private:
 //==============================================================================
 
 class DbRangesMidiKeyboardComponent : public juce::Component,
-                                      public VoiceManagerState::Listener
+                                      public VoiceManagerState::Listener,
+                                      public cs::Settings::Listener
 {
 public:
     // The keyboard's MIDI notes. The lowest notes the sirens play are 24 (S1 to S4),
     // 36 (S5, S6) and 48 (S7): the category ranges of sirenProperties.h are 12 below
     // MIDI (SirenVoice adds 12). The keys from A (21) to B (23) are below every
-    // siren's range: a note there shuts the siren down.
+    // siren's software range: a note there shuts the siren down.
+    // When the DSP variant plays the tessiture réelle, the keyboard and the VOL
+    // bars grow to that category's real MIDI notes (bass F0 is MIDI 17).
     static constexpr int lowestKey = 21;
     static constexpr int highestKey = 95;
     // A siren's category notes (sirenProperties.h) to MIDI notes.
@@ -431,6 +436,9 @@ private:
     juce::Label highDbRangeLabel;
 
     std::shared_ptr<sirenData> data;
+    juce::SharedResourcePointer<cs::Settings> settings;
+    int shownLowestKey = lowestKey;
+    int shownHighestKey = highestKey;
 
 public:
     DbRangesMidiKeyboardComponent(juce::MidiKeyboardState& s,
@@ -446,6 +454,7 @@ public:
             VoiceManagerState::Listener::Key::category,
             this
         );
+        settings->addListener(this);
 
         // keyboard.setEnabled(false);
         keyboard.setAvailableRange(lowestKey, highestKey);
@@ -486,6 +495,7 @@ public:
             VoiceManagerState::Listener::Key::category,
             this
         );
+        settings->removeListener(this);
 
         keyboard.setLookAndFeel(nullptr);
         lowDbRangeLabel.setLookAndFeel(nullptr);
@@ -497,6 +507,14 @@ public:
     void categoryChanged(sirenCategory category) override
     {
         setCurrentSirenCategory(category);
+    }
+
+    void settingChanged(cs::Settings::Id id) override
+    {
+        if (id == cs::Settings::Id::dspVariant) {
+            resized();
+            repaint();
+        }
     }
 
     void setCurrentSirenCategory(sirenCategory c)
@@ -577,6 +595,7 @@ public:
         keyboardBounds.setLeft(keyboardBounds.getX() - 1);
         keyboardBounds.setBottom(keyboardBounds.getBottom() + 1);
         keyboard.setBounds(keyboardBounds);
+        applyKeyboardRange();
         keyboard.setKeyWidth(keyboardBounds.getWidth() / static_cast<float>(whiteKeys()));
 
         dbRangesBounds = bounds;
@@ -585,12 +604,17 @@ public:
 
         juce::Rectangle<int>* ranges[] = { &lowDbRange, &midDbRange, &highDbRange };
         juce::Label* labels[] = { &lowDbRangeLabel, &midDbRangeLabel, &highDbRangeLabel };
+        const auto* real = realCategory();
+        const bool extend = playsRealTessiture() && real != nullptr;
 
         for (auto i = 0; i < 3; ++i)
         {
             *(ranges[i]) = dbRangesBounds;
             auto minMaxNote = data->velocityRanges[i];
             auto [ min, max ] = minMaxNote;
+            // The outer bars cover every note the current synthesis can sound.
+            if (extend && i == 0) min = std::min(min, real->realNoteMin);
+            if (extend && i == 2) max = std::max(max, real->realNoteMax);
 
             ranges[i]->setLeft(keyboard.getX() + keyStart(min + categoryToMidi));
             ranges[i]->setRight(keyboard.getX() + keyEnd(max + categoryToMidi));
@@ -602,10 +626,41 @@ public:
 private:
     static bool isWhite(int note) { return juce::MidiMessage::isMidiNoteBlack(note) == false; }
 
-    static int whiteKeys()
+    bool playsRealTessiture() const
+    {
+        const auto variant = settings->dspVariant();
+        return variant != "cpp" && variant != "rust-exact";
+    }
+
+    const mecaviv::metadata::SirenCategory* realCategory() const
+    {
+        if (data == nullptr) return nullptr;
+        for (const auto& c : mecaviv::metadata::sirenCategories)
+            if (c.name == data->name) return &c;
+        return nullptr;
+    }
+
+    void applyKeyboardRange()
+    {
+        int lo = lowestKey;
+        int hi = highestKey;
+        if (playsRealTessiture()) {
+            if (const auto* real = realCategory()) {
+                lo = std::min(lo, real->realNoteMin + categoryToMidi);
+                hi = std::max(hi, real->realNoteMax + categoryToMidi);
+            }
+        }
+        if (lo != shownLowestKey || hi != shownHighestKey) {
+            shownLowestKey = lo;
+            shownHighestKey = hi;
+            keyboard.setAvailableRange(lo, hi);
+        }
+    }
+
+    int whiteKeys() const
     {
         int n = 0;
-        for (int note = lowestKey; note <= highestKey; ++note)
+        for (int note = shownLowestKey; note <= shownHighestKey; ++note)
             n += isWhite(note) ? 1 : 0;
         return n;
     }

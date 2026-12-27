@@ -34,6 +34,10 @@ pub struct SirenDef {
     /// `SirenVoiceUnit::maxNote`: the highest MIDI note, the last velocity
     /// range's top (`minMaxNoteClipped`) + 12.
     pub max_midi_note: i32,
+    /// Tessiture réelle, data-note numbering (`siren-categories.csv`
+    /// `real_note_min` / `real_note_max`). The plugin MIDI note is this + 12.
+    pub real_note_min: i32,
+    pub real_note_max: i32,
 }
 
 const fn constants(
@@ -66,6 +70,8 @@ pub const SIRENS: [SirenDef; 7] = [
         vector_interval: "S1",
         constants: ALTO,
         max_midi_note: 72 + 12,
+        real_note_min: 7,
+        real_note_max: 74,
     },
     SirenDef {
         id: SirenId::S2,
@@ -75,6 +81,8 @@ pub const SIRENS: [SirenDef; 7] = [
         vector_interval: "S1",
         constants: ALTO,
         max_midi_note: 72 + 12,
+        real_note_min: 7,
+        real_note_max: 74,
     },
     SirenDef {
         id: SirenId::S3,
@@ -83,6 +91,8 @@ pub const SIRENS: [SirenDef; 7] = [
         vector_interval: "S3",
         constants: BASS,
         max_midi_note: 64 + 12,
+        real_note_min: 5,
+        real_note_max: 65,
     },
     SirenDef {
         id: SirenId::S4,
@@ -91,6 +101,8 @@ pub const SIRENS: [SirenDef; 7] = [
         vector_interval: "S4",
         constants: TENOR,
         max_midi_note: 65 + 12,
+        real_note_min: 7,
+        real_note_max: 67,
     },
     SirenDef {
         id: SirenId::S5,
@@ -99,6 +111,8 @@ pub const SIRENS: [SirenDef; 7] = [
         vector_interval: "S5",
         constants: SOPRANO,
         max_midi_note: 78 + 12,
+        real_note_min: 24,
+        real_note_max: 82,
     },
     SirenDef {
         id: SirenId::S6,
@@ -107,6 +121,8 @@ pub const SIRENS: [SirenDef; 7] = [
         vector_interval: "S5",
         constants: SOPRANO,
         max_midi_note: 78 + 12,
+        real_note_min: 24,
+        real_note_max: 82,
     },
     SirenDef {
         id: SirenId::S7,
@@ -116,6 +132,8 @@ pub const SIRENS: [SirenDef; 7] = [
         vector_interval: "S5",
         constants: PICCOLO,
         max_midi_note: 78 + 12,
+        real_note_min: 26,
+        real_note_max: 83,
     },
 ];
 

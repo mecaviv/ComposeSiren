@@ -691,3 +691,13 @@ pub unsafe extern "C" fn sdsp_render(
 pub unsafe extern "C" fn sdsp_voice_set_skip_silent(v: *mut Voice, on: bool) {
     with_voice!(v, |v: &mut Voice| v.siren.skip_silent = on)
 }
+
+/// Tessiture réelle: notes without frames play the closest note that has them,
+/// pitch-shifted. Off restores the plugin's software tessiture.
+///
+/// # Safety
+/// see `sdsp_voice_set_partials`
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sdsp_voice_set_extend_tessiture(v: *mut Voice, on: bool) {
+    with_voice!(v, |v: &mut Voice| v.set_extend_tessiture(on))
+}

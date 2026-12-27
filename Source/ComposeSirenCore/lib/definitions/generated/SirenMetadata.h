@@ -13,6 +13,8 @@ struct SirenCategory {
     int noteMax;
     int noteMinClipped;
     int noteMaxClipped;
+    int realNoteMin;          // tessiture réelle, including notes without data frames
+    int realNoteMax;
 };
 
 struct Siren {
@@ -27,11 +29,11 @@ struct Siren {
 };
 
 inline constexpr std::array<SirenCategory, 5> sirenCategories {{
-    { "Bass", 12, 65, 12, 64 },
-    { "Tenor", 12, 67, 12, 65 },
-    { "Alto", 12, 74, 12, 72 },
-    { "Soprano", 24, 82, 24, 78 },
-    { "Piccolo", 36, 82, 36, 78 },
+    { "Bass", 12, 65, 12, 64, 5, 65 },
+    { "Tenor", 12, 67, 12, 65, 7, 67 },
+    { "Alto", 12, 74, 12, 72, 7, 74 },
+    { "Soprano", 24, 82, 24, 78, 24, 82 },
+    { "Piccolo", 36, 82, 36, 78, 26, 83 },
 }};
 
 inline constexpr std::array<Siren, 7> sirens {{
