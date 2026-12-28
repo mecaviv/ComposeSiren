@@ -50,8 +50,11 @@ Unique au monde et déjà accueilli dans de nombreuses capitales en France et à
 <div class="sm-note">
 <p><strong>Direction :</strong> Franz Clochard<br>
 <a href="mailto:franzclochard@mecanique-vivante.com">franzclochard@mecanique-vivante.com</a></p>
-<p><strong>Composition et développement logiciel :</strong> Patrice Colet<br>
+<p><strong>Composition musicale :</strong> Patrice Colet<br>
 <a href="mailto:colet.patrice@free.fr">colet.patrice@free.fr</a></p>
+<p><strong>Développement informatique :</strong> Patrice Colet, Gauthier Segay, Joseph Larralde</p>
+<p><strong>Développement électronique :</strong> Société CB4Tech</p>
+<p><strong>Développement mécanique :</strong> Quentin Charvet</p>
 <p><strong>Production :</strong> Millie Dolan<br>
 <a href="mailto:milliedolan@mecanique-vivante.com">milliedolan@mecanique-vivante.com</a></p>
 <p>Mecavivante sarl<br>

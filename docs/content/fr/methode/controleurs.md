@@ -39,12 +39,11 @@ Attention à ne pas envoyer simultanément les contrôleurs 72 et 73 : n'envoyer
 Le compositeur et développeur Benoit Louette a travaillé avec Mécanique Vivante sur le projet des sirènes de 2005 à 2018.
 
 <ul class="sm-listen">
-<li><a href="https://soundcloud.com/mecanique-vivante/04-ondine?in=mecanique-vivante/sets/le-chant-des-sirenes">Ondine · 4'37</a></li>
-<li><a href="https://soundcloud.com/mecanique-vivante/choral?in=mecanique-vivante/sets/le-chant-des-sirenes">Choral · 4'34</a></li>
-<li><a href="https://soundcloud.com/mecanique-vivante/01-anxiogene?in=mecanique-vivante/sets/le-chant-des-sirenes">Anxiogène · 9'46</a></li>
-<li><a href="https://soundcloud.com/mecanique-vivante/no-agreement?in=mecanique-vivante/sets/le-chant-des-sirenes">No Agreement · 4'09</a></li>
-<li><a href="https://soundcloud.com/mecanique-vivante/06-hallucinogene?in=mecanique-vivante/sets/le-chant-des-sirenes">Hallucinogène · 4'34</a></li>
-<li><a href="https://soundcloud.com/mecanique-vivante/05-russonade?in=mecanique-vivante/sets/le-chant-des-sirenes">Russonade · 4'23</a></li>
+<li><a href="https://soundcloud.com/mecanique-vivante/choral?in=mecanique-vivante/sets/le-chant-des-sirenes">Choral · 4'34</a><span>composition Benoit Louette</span></li>
+<li><a href="https://soundcloud.com/mecanique-vivante/01-anxiogene?in=mecanique-vivante/sets/le-chant-des-sirenes">Anxiogène · 9'46</a><span>composition Benoit Louette</span></li>
+<li><a href="https://soundcloud.com/mecanique-vivante/06-hallucinogene?in=mecanique-vivante/sets/le-chant-des-sirenes">Hallucinogène · 4'34</a><span>composition Benoit Louette</span></li>
+<li><span class="sm-listen__title">Paganini</span><span>arrangement Patrice Colet</span></li>
+<li><span class="sm-listen__title">Vol du bourdon</span><span>arrangement Patrice Colet</span></li>
 </ul>
 
 Le compositeur et développeur Patrice Colet travaille avec Mécanique Vivante sur le projet des sirènes depuis 2022.
