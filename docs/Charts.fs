@@ -319,6 +319,83 @@ let responseSvg labels allSirens allResponses =
   sb.AppendLine("</svg>") |> ignore
   sb.ToString()
 
+let sirenById id (allSirens: Siren array) =
+  allSirens
+  |> Array.find (fun siren -> siren.id = id)
+
+let relativeLuminance (colour: string) =
+  let hex = colour.TrimStart('#')
+  let channel offset =
+    let value = Convert.ToInt32(hex.Substring(offset, 2), 16) |> float
+    let scaled = value / 255.0
+    if scaled <= 0.04045 then scaled / 12.92
+    else ((scaled + 0.055) / 1.055) ** 2.4
+  0.2126 * channel 0 + 0.7152 * channel 2 + 0.0722 * channel 4
+
+let labelInk colour =
+  if relativeLuminance colour > 0.35 then "#1a1a1a" else "#ffffff"
+
+type PhotoLabel =
+  { x      : float
+    y      : float
+    width  : float
+    height : float
+    text   : string
+    ids    : string list }
+
+let frenchPhotoLabels =
+  [ { x = 18.0; y = 24.0; width = 230.0; height = 36.0; text = "Sirène Alto (S1)"; ids = [ "S1" ] }
+    { x = 454.0; y = 23.0; width = 268.0; height = 37.0; text = "Sirène Piccolo (S7)"; ids = [ "S7" ] }
+    { x = 8.0; y = 515.0; width = 246.0; height = 37.0; text = "Sirène Ténor (S4)"; ids = [ "S4" ] }
+    { x = 641.0; y = 463.0; width = 350.0; height = 37.0; text = "Sirènes Soprano (S5 & S6)"; ids = [ "S5"; "S6" ] }
+    { x = 1333.0; y = 412.0; width = 254.0; height = 39.0; text = "Sirène Basse (S3)"; ids = [ "S3" ] }
+    { x = 1222.0; y = 515.0; width = 226.0; height = 37.0; text = "Sirène Alto (S2)"; ids = [ "S2" ] } ]
+
+let englishPhotoLabels =
+  [ { x = 18.0; y = 24.0; width = 230.0; height = 36.0; text = "Alto siren (S1)"; ids = [ "S1" ] }
+    { x = 454.0; y = 23.0; width = 268.0; height = 37.0; text = "Piccolo siren (S7)"; ids = [ "S7" ] }
+    { x = 8.0; y = 515.0; width = 246.0; height = 37.0; text = "Tenor siren (S4)"; ids = [ "S4" ] }
+    { x = 641.0; y = 463.0; width = 350.0; height = 37.0; text = "Soprano sirens (S5 & S6)"; ids = [ "S5"; "S6" ] }
+    { x = 1333.0; y = 412.0; width = 254.0; height = 39.0; text = "Bass siren (S3)"; ids = [ "S3" ] }
+    { x = 1222.0; y = 515.0; width = 226.0; height = 37.0; text = "Alto siren (S2)"; ids = [ "S2" ] } ]
+
+let photoLabelSvg allSirens (label: PhotoLabel) =
+  let colours = label.ids |> List.map (fun id -> (sirenById id allSirens).colour)
+  let fills =
+    match colours with
+    | [ colour ] ->
+      $"""    <rect x="{inv label.x}" y="{inv label.y}" width="{inv label.width}" height="{inv label.height}" rx="2" fill="{colour}"/>"""
+    | left :: right :: _ ->
+      let mid = label.x + label.width / 2.0
+      $"""    <rect x="{inv label.x}" y="{inv label.y}" width="{inv (label.width / 2.0)}" height="{inv label.height}" fill="{left}"/>
+    <rect x="{inv mid}" y="{inv label.y}" width="{inv (label.width / 2.0)}" height="{inv label.height}" fill="{right}"/>"""
+    | [] -> ""
+  let ink =
+    match colours with
+    | [ colour ] -> labelInk colour
+    | _ -> "#ffffff"
+  let stroke =
+    match colours with
+    | [ _ ] -> ""
+    | _ -> """ stroke="#1a1a1a" stroke-width="3" paint-order="stroke" """
+  let tx = label.x + label.width / 2.0
+  let ty = label.y + label.height / 2.0 + 7.0
+  $"""  <g>
+{fills}
+    <rect x="{inv label.x}" y="{inv label.y}" width="{inv label.width}" height="{inv label.height}" rx="2" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+    <text x="{inv tx}" y="{inv ty}" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="22" font-weight="600" fill="{ink}"{stroke}>{escape label.text}</text>
+  </g>"""
+
+let orchestraPhotoSvg labels allSirens =
+  let width = 1594.0
+  let height = 589.0
+  let sb = StringBuilder()
+  sb.AppendLine($"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {inv width} {inv height}" role="img" aria-label="Orchestre des sirènes, étiquettes colorées">""") |> ignore
+  sb.AppendLine("""  <image href="orchestre-labels.jpg" x="0" y="0" width="1594" height="589"/>""") |> ignore
+  labels |> List.iter (fun label -> sb.AppendLine(photoLabelSvg allSirens label) |> ignore)
+  sb.AppendLine("</svg>") |> ignore
+  sb.ToString()
+
 let write () =
   let allSirens = sirens ()
   let allCategories = categories ()
@@ -327,3 +404,5 @@ let write () =
   writeIfChanged (Path.Combine(chartDir, "reponse.svg")) (responseSvg french allSirens allResponses)
   writeIfChanged (Path.Combine(chartDir, "tessiture.en.svg")) (tessitureSvg english allSirens allCategories)
   writeIfChanged (Path.Combine(chartDir, "reponse.en.svg")) (responseSvg english allSirens allResponses)
+  writeIfChanged (Path.Combine(chartDir, "orchestre-labels.svg")) (orchestraPhotoSvg frenchPhotoLabels allSirens)
+  writeIfChanged (Path.Combine(chartDir, "orchestre-labels.en.svg")) (orchestraPhotoSvg englishPhotoLabels allSirens)

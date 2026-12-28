@@ -10,8 +10,10 @@ order: 3
 </div>
 
 <figure class="sm-figure">
+<object type="image/svg+xml" data="/ComposeSiren/methode/orchestre-labels.svg" width="1594" height="589" style="aspect-ratio:1594/589" aria-label="Les sept sirènes de l'orchestre, avec leurs noms, numéros et couleurs">
 <img src="/ComposeSiren/methode/orchestre-labels.jpg" alt="Les sept sirènes de l'orchestre, avec leurs noms et numéros">
-<figcaption>Alto S1 et S2, basse S3, ténor S4, sopranos S5 et S6, piccolo S7.</figcaption>
+</object>
+<figcaption>Alto S1 et S2, basse S3, ténor S4, sopranos S5 et S6, piccolo S7. Les étiquettes reprennent la couleur de chaque sirène.</figcaption>
 </figure>
 
 ## Aborder la composition musicale
